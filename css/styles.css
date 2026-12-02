@@ -2,306 +2,1041 @@
    SVIET IQAC PRESENTATION — GLOBAL STYLES
    Edit this file to change colours, typography, cards,
    layout, responsive behaviour and presentation controls.
+
+   SECTIONS
+   1. Design tokens          6. Slide 03 – Activity calendar
+   2. Base & slide frame     7. Slide 05 – Policies & initiatives
+   3. Shared components      8. Slide 06 – Audit findings
+   4. Slide 01 – Cover       9. Slide 07 – Way forward (plan)
+   5. Slide 02 – Composition 10. Slide 08 – Closing
+                             11. Modals & document viewers
+                             12. Controls, responsive, print
    ========================================================== */
 
+
+/* ---------- 1. DESIGN TOKENS ---------- */
+
 :root{
-  --navy:#17365d; --blue:#2588bd; --cyan:#54b8d6; --ink:#172b4d;
-  --muted:#64748b; --line:#e4ebf2; --paper:#ffffff; --wash:#f4f7fb;
-  --pale:#eaf4fa; --green:#27856a; --amber:#c58a25; --red:#bd5b5b;
+  /* Theme: Pista Green (light) */
+  --bg:#F0FAE0;
+  --surface:#FFFFFF;
+  --surface-2:#E8F7D2;
+  --heading:#12512B;
+  --gold:#A9B63A;
+
+  /* Brand */
+  --navy-950:#0F5A30;
+  --navy:#1B7A41;
+  --blue:#3FA02B;
+  --cyan:#A6E55C;
+
+  /* Stage / category colours (used consistently across slides) */
+  --c-blue:#1E8F4E;   --c-blue-soft:#DDF5E5;
+  --c-green:#6DBB2E;  --c-green-soft:#E9F9D3;
+  --c-orange:#9FBF1E; --c-orange-soft:#F3FAD0;
+  --c-purple:#14A38F; --c-purple-soft:#D8F5EE;
+  --green:#6DBB2E;
+
+  /* Neutrals */
+  --ink:#1E3324;
+  --text:#3F5A45;
+  --muted:#6B8070;
+  --line:#CBEBA8;
+  --paper:#FFFFFF;
+  --wash:#F4F9EC;
+  --pale:#E6F7CC;
+
+  /* Shape & depth */
+  --radius:14px;
+  --radius-sm:10px;
+  --shadow:0 1px 2px rgba(35,70,30,.06),0 8px 24px rgba(60,100,30,.09);
+  --shadow-hover:0 2px 4px rgba(35,70,30,.08),0 14px 32px rgba(60,100,30,.18);
+
+  /* Layout */
+  --gutter:clamp(1.5rem,5vw,4.5rem);
 }
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink);background:var(--wash);overflow:hidden}
+
+
+/* ---------- 2. BASE & SLIDE FRAME ---------- */
+
+*,*::before,*::after{box-sizing:border-box}
+
+/* Root size scales with the screen so every slide fits without
+   manual zooming (≈15px on a 1366×768 laptop, ≈20px on Full HD). */
+html{font-size:clamp(12px,min(1.1vw,1.95vh),20px)}
+
+html,body{
+  margin:0;width:100%;height:100%;overflow:hidden;
+  font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  color:var(--ink);background:var(--wash);
+  -webkit-font-smoothing:antialiased;
+}
 button{font:inherit}
-.deck{height:100dvh;width:100vw;position:relative;background:linear-gradient(135deg,#fff 0%,#f5f8fc 100%)}
-.slide{position:absolute;inset:0;padding:clamp(28px,5vw,76px) clamp(24px,7vw,104px) 82px;display:flex;flex-direction:column;opacity:0;transform:translateX(34px) scale(.99);pointer-events:none;transition:opacity .42s ease,transform .42s ease;overflow:auto}
-.slide.active{opacity:1;transform:translateX(0) scale(1);pointer-events:auto}
-.slide:before{content:"";position:absolute;top:0;left:0;width:100%;height:6px;background:linear-gradient(90deg,var(--navy),var(--blue),var(--cyan))}
-.kicker{font-size:12px;letter-spacing:.19em;text-transform:uppercase;color:var(--blue);font-weight:800;margin-bottom:14px}
-h1,h2,h3,p{margin-top:0}
-h1{font-size:clamp(42px,6vw,82px);line-height:1.02;letter-spacing:-.045em;color:var(--navy);max-width:900px;margin-bottom:22px}
-h2{font-size:clamp(32px,4vw,52px);letter-spacing:-.035em;color:var(--navy);margin-bottom:12px}
-h3{font-size:18px;color:var(--navy);margin-bottom:8px}
-.lead{font-size:clamp(17px,1.7vw,23px);line-height:1.55;color:#53657c;max-width:800px}
-.sub{color:var(--muted);font-size:14px;line-height:1.5}
-.tag{display:inline-flex;align-items:center;gap:8px;border:1px solid #d8e7f1;background:#f1f8fc;color:var(--navy);padding:8px 12px;border-radius:999px;font-size:12px;font-weight:700}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--cyan)}
-.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:5vw;align-items:center;flex:1}
-.hero-mark{height:min(48vw,410px);min-height:260px;border-radius:28px;background:linear-gradient(145deg,#17365d,#1c628d 68%,#48a9c9);position:relative;overflow:hidden;display:grid;place-items:center;box-shadow:0 24px 60px #17365d25}
-.hero-mark:before,.hero-mark:after{content:"";position:absolute;border:1px solid #ffffff42;border-radius:50%;width:330px;height:330px}
-.hero-mark:after{width:470px;height:470px}
-.orbit{position:absolute;border:1px solid #ffffff65;border-radius:50%;width:220px;height:220px;animation:spin 18s linear infinite}
-.orbit:after{content:"";position:absolute;width:13px;height:13px;border-radius:50%;background:#8ce1f2;top:23px;left:32px;box-shadow:0 0 22px #8ce1f2}
-.mark-text{position:relative;text-align:center;color:white;z-index:1}
-.mark-text strong{display:block;font-size:clamp(54px,8vw,100px);letter-spacing:-.08em;line-height:1}
-.mark-text span{font-size:12px;letter-spacing:.28em;font-weight:700}
-@keyframes spin{to{transform:rotate(360deg)}}
-.footer{position:absolute;bottom:24px;left:clamp(24px,7vw,104px);right:clamp(24px,7vw,104px);display:flex;justify-content:space-between;align-items:center;color:#8190a3;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
-.footer b{color:var(--navy)}
-.grid{display:grid;gap:16px}
+h1,h2,h3,h4,p{margin-top:0}
+ul{margin:0}
+
+.deck{
+  position:relative;width:100vw;height:100dvh;
+  background:radial-gradient(120% 90% at 90% 0%,#DDF7B8 0%,#F3FCE6 45%,#FFFFFF 100%);
+}
+
+.slide{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  padding:2.2rem var(--gutter) 4.4rem;
+  overflow-x:hidden;overflow-y:auto;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transform:translateX(24px);
+  transition:opacity .4s ease,transform .4s ease,visibility 0s linear .4s;
+}
+/* transform:none keeps position:fixed modals anchored to the screen */
+.slide.active{
+  opacity:1;visibility:visible;pointer-events:auto;transform:none;
+  transition-delay:0s;
+}
+/* Brand stripe across the top of every content slide */
+.slide::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:5px;
+  background:linear-gradient(90deg,var(--navy),var(--blue),var(--cyan));
+}
+
+.loading-message{margin:auto;color:var(--muted);font-size:1rem}
+
+
+/* ---------- 3. SHARED COMPONENTS ---------- */
+
+/* Slide header: title block with an accent rule beneath */
+.slide-head{
+  position:relative;
+  margin-bottom:1.25rem;padding-bottom:.9rem;
+  border-bottom:1px solid var(--line);
+}
+.slide-head::after{
+  content:"";position:absolute;left:0;bottom:-1px;
+  width:5rem;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--blue),var(--cyan));
+}
+.slide-title{
+  margin:0;font-size:clamp(1.8rem,2.9vw,2.65rem);
+  line-height:1.15;font-weight:800;letter-spacing:-.02em;color:var(--heading);
+}
+.slide-sub{
+  margin:.5rem 0 0;font-size:.92rem;font-weight:700;
+  letter-spacing:.15em;text-transform:uppercase;color:var(--muted);
+}
+
+.card{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:var(--shadow);
+}
+
+.pill{
+  display:inline-block;padding:.3rem .7rem;border-radius:999px;
+  background:rgba(255,255,255,.2);color:#fff;
+  font-size:.65rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+}
+
+.grid{display:grid;gap:1.1rem}
 .grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 26px #1b41600a}
-.card p{color:var(--muted);font-size:14px;line-height:1.5;margin:0}
-.num{font-size:34px;font-weight:800;color:var(--blue);letter-spacing:-.04em;margin-bottom:8px}
-.iconbox{width:38px;height:38px;border-radius:12px;background:var(--pale);display:grid;place-items:center;color:var(--blue);font-weight:900;margin-bottom:14px}
-.pill{font-size:11px;border-radius:999px;padding:5px 9px;background:#eef5f9;color:#32617d;font-weight:800;display:inline-block}
-.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px}
-.flow .node{padding:14px 18px;background:white;border:1px solid var(--line);border-radius:13px;font-weight:700;color:var(--navy)}
-.flow .arrow{color:var(--cyan);font-size:22px}
-.org{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:stretch;margin-top:20px}
-.org .wide{grid-column:1/-1;max-width:480px;justify-self:center;width:100%;text-align:center;background:var(--navy);color:white;border:0}
-.org .wide h3{color:white}
-.org .wide p{color:#d6e6f1}
-.org .role{border-top:3px solid var(--cyan)}
-.org .role h3{font-size:16px}
-.org .role p{font-size:13px}
-.metric{font-size:32px;color:var(--navy);font-weight:800;letter-spacing:-.04em}
-.metric-label{font-size:12px;color:var(--muted);line-height:1.4}
-.table{width:100%;border-collapse:separate;border-spacing:0;background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:13px}
-.table th{text-align:left;background:#edf4f9;color:var(--navy);padding:13px 15px;font-size:11px;text-transform:uppercase;letter-spacing:.08em}
-.table td{padding:13px 15px;border-top:1px solid var(--line);color:#53657c;vertical-align:top}
-.table td:first-child{font-weight:700;color:var(--navy)}
-.status{font-size:10px;font-weight:800;padding:5px 8px;border-radius:999px;display:inline-block;background:#fff4df;color:#986719}
-.status.done{background:#e8f5ef;color:#26775f}
-.status.pending{background:#fceeee;color:#a64e4e}
-.callout{border-left:4px solid var(--blue);background:#eef6fb;padding:18px 20px;border-radius:0 14px 14px 0;color:#36536c;line-height:1.55}
-.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
-.step{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
-.step:before{content:"";display:block;width:9px;height:9px;border-radius:50%;background:var(--blue);margin-bottom:14px;box-shadow:0 0 0 5px #e6f3f9}
-.step strong{display:block;color:var(--navy);margin-bottom:7px}
-.step p{font-size:13px;color:var(--muted);line-height:1.45;margin:0}
-.bar{height:8px;background:#eaf0f5;border-radius:99px;overflow:hidden;margin:10px 0 6px}
-.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:99px}
-.end{margin:auto;text-align:center;max-width:800px}
-.end h2{font-size:clamp(42px,6vw,76px)}
-.controls{position:absolute;z-index:20;right:28px;bottom:18px;display:flex;gap:8px;align-items:center}
-.ctrl{border:1px solid #d8e1ea;background:#fff;color:var(--navy);width:38px;height:38px;border-radius:50%;cursor:pointer;box-shadow:0 4px 14px #17365d12}
-.ctrl:hover{background:var(--navy);color:white}
-.counter{font-size:12px;color:#64748b;min-width:48px;text-align:center;font-variant-numeric:tabular-nums}
-.progress{position:absolute;z-index:30;bottom:0;left:0;height:3px;background:#e4edf4;width:100%}
-.progress span{display:block;height:100%;width:12.5%;background:var(--blue);transition:width .3s}
-.navhint{font-size:11px;color:#91a0b1;margin-top:22px}
-@media(max-width:800px){
- .slide{padding:38px 24px 90px}
- .hero{grid-template-columns:1fr}
- .hero-mark{height:230px;min-height:230px}
- .grid.three,.grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}
- .org{grid-template-columns:1fr}
- .org .wide{grid-column:auto}
- .timeline{grid-template-columns:repeat(2,1fr)}
- .footer{left:24px;right:24px}
+
+/* Bulleted lists used inside cards */
+.checklist{
+  list-style:none;padding:0;margin:0;
+  font-size:.82rem;line-height:1.5;color:var(--text);
 }
-@media(max-width:520px){
- .grid.two,.grid.three,.grid.four{grid-template-columns:1fr}
- .timeline{grid-template-columns:1fr}
- h1{font-size:44px}
- .controls{right:14px;bottom:12px}
- .footer{bottom:20px}
+.checklist li{position:relative;padding-left:1.05rem;margin-bottom:.2rem}
+.checklist li::before{
+  content:"";position:absolute;left:0;top:.52em;
+  width:.4rem;height:.4rem;border-radius:2px;background:var(--accent,var(--blue));
 }
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.checklist ul{list-style:none;padding:0;margin:.25rem 0 .1rem}
+.checklist ul li{margin-bottom:.12rem;color:var(--muted)}
+.checklist ul li::before{
+  width:.3rem;height:.3rem;border-radius:50%;top:.58em;
+  background:transparent;border:1.5px solid var(--accent,var(--blue));
+}
 
-
-
-/* =====================================================
-   SVIET IQAC PRESENTATION
-   SLIDE 01 - FULL SCREEN COVER
-   ===================================================== */
-
-
-/* GLOBAL RESET */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+/* Clickable-card behaviour shared by policy / initiative / audit cards */
+.policy-card,.initiative-card,.pre-semester-card{
+  cursor:pointer;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.policy-card:hover,.initiative-card:hover,.pre-semester-card:hover{
+  transform:translateY(-3px);box-shadow:var(--shadow-hover);
+}
+.policy-card:focus-visible,.initiative-card:focus-visible,.pre-semester-card:focus-visible{
+  outline:3px solid var(--cyan);outline-offset:3px;
 }
 
 
-/* REMOVE DEFAULT BROWSER SPACING */
+/* ---------- 4. SLIDE 01 — COVER ---------- */
 
-html,
-body {
-    width: 100%;
-    height: 100%;
-
-    margin: 0;
-    padding: 0;
-
-    overflow: hidden;
-    background: #061f49;
+.slide.slide-cover{
+  padding:0;overflow:hidden;background:#0A1B3D;
+}
+.slide-cover::before{display:none}
+.cover-image{
+  position:absolute;inset:0;width:100%;height:100%;display:block;
+  object-fit:contain;object-position:center;   /* keeps the 16:9 artwork undistorted */
 }
 
 
-/* PRESENTATION CONTAINER */
+/* ---------- 5. SLIDE 02 — IQAC COMPOSITION ---------- */
 
-.presentation {
-    position: fixed;
+.leader{
+  display:flex;align-items:center;gap:1.25rem;
+  padding:.95rem 1.4rem;margin-bottom:1.1rem;
+  background:linear-gradient(100deg,var(--navy-950),var(--navy) 60%,var(--blue));
+  color:#fff;border-radius:var(--radius);box-shadow:var(--shadow);
+}
+.leader .pill{flex-shrink:0}
+.leader h3{margin:0 0 .2rem;font-size:1.25rem;color:#fff}
+.leader p{margin:0;font-size:.82rem;line-height:1.5;color:#DDEDD0}
+.leader-text{padding-left:1.25rem;border-left:1px solid rgba(255,255,255,.25)}
 
-    top: 0;
-    left: 0;
+.coord-grid{align-items:stretch;flex:1}
+.coord{
+  --accent:var(--blue);
+  display:flex;flex-direction:column;
+  padding:1.2rem 1.3rem;border-top:4px solid var(--accent);
+}
+.coord.accent-green{--accent:var(--c-green)}
+.coord.accent-orange{--accent:var(--c-orange)}
+.coord-name{margin:0 0 .2rem;font-size:1.4rem;color:var(--heading)}
+.coord-role{
+  margin:0 0 .9rem;font-size:.95rem;font-weight:700;color:var(--accent);
+}
+.coord-body{border-top:1px solid var(--line);padding-top:.8rem;flex:1}
+.coord-body h4{
+  margin:0 0 .35rem;font-size:.72rem;font-weight:800;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--heading);
+}
+.coord-body > p{margin:0 0 .55rem;font-size:.82rem;line-height:1.5;color:var(--text)}
+.coord-body .lead-in{font-weight:600;color:var(--ink)}
+.subbox{
+  background:var(--wash);border:1px solid var(--line);
+  border-radius:var(--radius-sm);padding:.7rem .85rem;margin-bottom:.6rem;
+}
+.subbox h4{margin-bottom:.4rem}
 
-    width: 100vw;
-    height: 100vh;
 
-    overflow: hidden;
+/* ---------- 6. SLIDE 03 — ACTIVITY CALENDAR ---------- */
+
+.cycle{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  flex-wrap:wrap;margin-bottom:1.1rem;
+}
+.cycle-badge{
+  padding:.5rem 1.2rem;border-radius:999px;background:var(--navy-950);color:#fff;
+  font-size:.72rem;font-weight:800;letter-spacing:.14em;
+}
+.cycle-steps{
+  display:flex;align-items:center;gap:.9rem;flex-wrap:wrap;
+  font-size:.8rem;font-weight:800;letter-spacing:.06em;
+}
+.cycle-steps .sep{color:#B8C9AA;font-weight:400}
+
+.stage-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;align-items:stretch;flex:1}
+
+.stage{
+  --c:var(--c-blue);--c-soft:var(--c-blue-soft);
+  display:flex;flex-direction:column;overflow:hidden;
+  border-color:var(--c);text-align:center;
+}
+.stage-1{--c:var(--c-blue);--c-soft:var(--c-blue-soft)}
+.stage-2{--c:var(--c-green);--c-soft:var(--c-green-soft)}
+.stage-3{--c:var(--c-orange);--c-soft:var(--c-orange-soft)}
+.stage-4{--c:var(--c-purple);--c-soft:var(--c-purple-soft)}
+
+.stage-head{
+  padding:.9rem .4rem;background:var(--c);color:#fff;
+  font-size:1.12rem;font-weight:800;letter-spacing:.04em;
+}
+.stage-body{padding:1.3rem 1.2rem 1.4rem;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;flex:1}
+.stage-icon{
+  width:4.4rem;height:4.4rem;border-radius:50%;background:var(--c);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1.9rem;
+  margin:.4rem 0 1rem;box-shadow:0 0 0 .35rem var(--c-soft);
+}
+.stage-num{
+  min-width:2.6rem;padding:.25rem .6rem;border-radius:6px;
+  background:var(--c-soft);color:var(--c);font-weight:800;font-size:.8rem;margin-bottom:.7rem;
+}
+.stage-body h3{margin:0 0 .7rem;font-size:1.15rem;letter-spacing:.02em;color:var(--heading)}
+.stage-body p{margin:0 0 .45rem;font-size:.9rem;line-height:1.5;color:var(--text);align-self:stretch;text-align:left}
+.stage-body .checklist{--accent:var(--c);align-self:stretch;text-align:left;font-size:.9rem}
+.stage-body .checklist li{margin-bottom:.45rem}
+.stage-body p.centered{text-align:center;line-height:1.6}
+
+/* Timeline connector: dots sit exactly under each card */
+.stage-line{
+  position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:1rem;margin:.95rem 0;
+}
+.stage-line::before{
+  content:"";position:absolute;left:12.5%;right:12.5%;top:50%;height:3px;
+  transform:translateY(-50%);border-radius:3px;
+  background:linear-gradient(90deg,var(--c-blue),var(--c-green),var(--c-orange),var(--c-purple));
+}
+.stage-line span{
+  position:relative;justify-self:center;width:1rem;height:1rem;border-radius:50%;
+  background:var(--c);border:3px solid var(--bg);box-shadow:0 0 0 2px var(--c);
+}
+
+.goal{
+  display:flex;align-items:center;justify-content:center;gap:1.2rem;
+  padding:.9rem 1.4rem;background:var(--pale);border:1px solid var(--line);
+  border-radius:var(--radius);
+}
+.goal-icon{font-size:1.7rem;line-height:1;color:var(--blue)}
+.goal-label{font-weight:800;letter-spacing:.08em;color:var(--heading);white-space:nowrap}
+.goal-text{
+  padding-left:1.2rem;border-left:1px solid var(--muted);
+  font-size:.88rem;line-height:1.55;color:var(--ink);
 }
 
 
-/* SLIDE CONFIGURATION */
+/* ---------- 7. SLIDE 05 — POLICIES & INITIATIVES ---------- */
 
-.slide {
-    position: absolute;
+.split{
+  display:grid;grid-template-columns:1.4fr 1fr;gap:1.4rem;
+  align-items:stretch;flex:1;min-height:0;
+}
+.panel{
+  display:flex;flex-direction:column;gap:.85rem;
+  padding:1.3rem;border-radius:var(--radius);color:#fff;box-shadow:var(--shadow);
+}
+.panel-blue{background:linear-gradient(160deg,#25A35B,#0F5A30)}
+.panel-green{background:linear-gradient(160deg,#8ED444,#4AA52A)}
+.panel-title{
+  margin:0 0 .1rem;font-size:1.15rem;font-weight:800;letter-spacing:.14em;color:#fff;
+  display:flex;align-items:center;gap:.7rem;
+}
+.panel-title::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.3)}
 
-    top: 0;
-    left: 0;
+.link-card{
+  flex:1;display:flex;align-items:center;gap:1.2rem;
+  padding:1.1rem 1.4rem;background:#fff;border:1px solid transparent;border-radius:var(--radius-sm);
+  color:var(--heading);
+}
+.link-idx{
+  flex-shrink:0;width:2.8rem;height:2.8rem;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;font-weight:800;
+}
+.panel-blue .link-idx{background:var(--c-blue-soft);color:var(--c-blue)}
+.panel-green .link-idx{background:var(--c-green-soft);color:var(--c-green)}
+.link-main{flex:1;min-width:0}
+.link-main strong{display:block;font-size:1.18rem;line-height:1.35;color:var(--heading)}
+.link-meta{margin-top:.35rem;font-size:.88rem;color:var(--muted)}
+.link-hint{margin-top:.55rem;font-size:.72rem;font-weight:800;letter-spacing:.07em}
+.panel-blue .link-hint{color:var(--c-blue)}
+.panel-green .link-hint{color:var(--c-green)}
 
-    width: 100vw;
-    height: 100vh;
+.closing-note{
+  margin-top:1.1rem;padding:.8rem 1rem;text-align:center;
+  border-top:1px solid var(--line);
+}
+.closing-note strong{font-size:.75rem;letter-spacing:.14em;color:var(--blue)}
+.closing-note p{margin:.3rem 0 0;font-size:.82rem;color:var(--muted)}
 
-    overflow: hidden;
+
+/* ---------- 8. SLIDE 06 — AUDIT OBSERVATIONS ---------- */
+
+.audit6-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem;
+  width:100%;flex:1;
+}
+.audit6-card{
+  --c:var(--c-blue);
+  display:flex;flex-direction:column;overflow:hidden;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+.audit6-card.stage-1{--c:var(--c-blue)}
+.audit6-card.stage-2{--c:var(--c-green)}
+.audit6-card.stage-3{--c:var(--c-orange)}
+.audit6-card.stage-4{--c:var(--c-purple)}
+.audit6-card-header{
+  padding:.95rem 1.3rem;background:var(--c);color:#fff;
+  font-size:1.1rem;font-weight:800;letter-spacing:.05em;
+}
+.audit6-card-body{
+  flex:1;display:flex;flex-direction:column;justify-content:space-between;
+  gap:.9rem;padding:1.1rem 1.25rem;
+}
+.audit6-card-body p{margin:0;font-size:.98rem;line-height:1.65;color:var(--text)}
+.audit6-card-footer{
+  display:flex;align-items:center;justify-content:space-between;gap:.8rem;
+  padding-top:.75rem;border-top:1px solid var(--line);
+  font-size:.68rem;font-weight:800;letter-spacing:.1em;color:var(--muted);
+}
+.audit6-click-hint{font-size:.78rem;font-weight:800;letter-spacing:0;color:var(--c);white-space:nowrap}
+.pre-semester-card:hover{border-color:var(--c)}
+
+.audit6-bottom{
+  width:100%;margin-top:1.1rem;padding:.85rem 1rem;text-align:center;
+  background:var(--pale);border:1px solid var(--line);border-radius:var(--radius-sm);
+}
+.audit6-bottom strong{
+  display:block;margin-bottom:.25rem;font-size:.78rem;letter-spacing:.12em;color:var(--heading);
+}
+.audit6-bottom span{font-size:.82rem;color:var(--text)}
+
+
+/* ---------- 9. SLIDE 07 — THE WAY FORWARD (PLAN) ---------- */
+
+.plan-grid{
+  display:grid;grid-template-columns:1.25fr 1fr .85fr;gap:1.2rem;
+  align-items:stretch;flex:1;
+}
+.plan-col{
+  --c:var(--c-blue);--c-soft:var(--c-blue-soft);--c-deep:#163B7A;
+  display:flex;flex-direction:column;padding:1.2rem 1.25rem;
+  border-top:5px solid var(--c);
+}
+.plan-col.col-green{--c:var(--c-green);--c-soft:var(--c-green-soft);--c-deep:#0A6E6A}
+.plan-col.col-orange{--c:var(--c-orange);--c-soft:var(--c-orange-soft);--c-deep:#9A5A0B}
+.plan-title{margin:0 0 1rem;font-size:1.2rem;font-weight:800;color:var(--c)}
+
+.item{
+  flex:1;display:flex;flex-direction:column;justify-content:center;
+  padding:.9rem 1.1rem;margin-bottom:.8rem;
+  background:var(--c-soft);border-left:4px solid var(--c);border-radius:8px;
+}
+.item:last-child{margin-bottom:0}
+.item h3{margin:0 0 .4rem;font-size:1.12rem;color:var(--heading)}
+.item p{margin:0;font-size:.86rem;line-height:1.55;color:var(--text)}
+.item .badge{
+  align-self:flex-start;display:inline-block;margin-top:.6rem;padding:.25rem .65rem;border-radius:999px;
+  background:var(--c);color:#fff;font-size:.62rem;font-weight:700;letter-spacing:.04em;
+}
+
+/* Organisation chart */
+.org-node{
+  padding:.75rem .7rem;border-radius:var(--radius-sm);color:#fff;
+  text-align:center;font-size:.85rem;font-weight:700;letter-spacing:.03em;
+}
+.org-node small{display:block;margin-top:.2rem;font-size:.72rem;font-weight:400;opacity:.85}
+.org-node.top{background:var(--navy-950)}
+.org-node.coord-lead{background:var(--c-blue)}
+.org-node.cell{background:var(--c-green)}
+.org-arrow{text-align:center;color:var(--c-blue);font-size:1.3rem;line-height:1.5}
+.org-arrow.green{color:var(--c-green)}
+.org-grid{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+.org-box{
+  display:flex;flex-direction:column;justify-content:center;
+  min-height:5.2rem;padding:.65rem .5rem;text-align:center;
+  background:var(--c-blue-soft);border:1px solid var(--line);border-radius:8px;
+}
+.org-box b{font-size:.8rem;color:var(--heading)}
+.org-box span{margin-top:.3rem;font-size:.7rem;line-height:1.4;color:var(--muted)}
+
+
+/* ---------- 10. SLIDE 08 — CLOSING ---------- */
+
+.slide-end{
+  align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at 50% 0%,rgba(166,229,92,.4) 0%,rgba(244,249,236,0) 65%);
+}
+.end{max-width:62rem;text-align:center}
+.kicker{
+  margin-bottom:1.1rem;font-size:.82rem;font-weight:800;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--blue);
+}
+.end h2{
+  margin:0 0 1rem;font-size:clamp(2.2rem,4.2vw,3.7rem);line-height:1.1;
+  font-weight:800;letter-spacing:-.03em;color:var(--heading);
+}
+.end h2 span{color:var(--blue)}
+.lead{
+  max-width:38rem;margin:0 auto 1.6rem;font-size:clamp(1rem,1.45vw,1.3rem);
+  line-height:1.6;color:var(--text);
+}
+.tag{
+  display:inline-flex;align-items:center;gap:.6rem;padding:.55rem 1.1rem;
+  border:1px solid var(--line);background:var(--surface);border-radius:999px;
+  font-size:.78rem;font-weight:700;letter-spacing:.04em;color:var(--heading);
+  box-shadow:var(--shadow);
+}
+.dot{width:.5rem;height:.5rem;border-radius:50%;background:var(--gold)}
+.thanks{
+  margin:2.4rem 0 0;font-size:.8rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--muted);
+}
+.footer{
+  position:absolute;left:var(--gutter);bottom:1.3rem;
+  display:flex;align-items:center;gap:1.1rem;
+  font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+}
+.footer b{color:var(--heading)}
+
+
+/* ---------- 11. MODALS & DOCUMENT VIEWERS ---------- */
+
+.initiative-modal{
+  position:fixed;inset:0;z-index:99999;display:none;
+  align-items:center;justify-content:center;padding:1rem;
+  background:rgba(12,32,16,.7);backdrop-filter:blur(3px);
+}
+.initiative-modal-box,
+.audit6-modal-content,
+.audit6-pdf-modal{
+  display:flex;flex-direction:column;overflow:hidden;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:0 20px 60px rgba(10,30,10,.45);
+}
+.initiative-modal-box{width:min(1100px,96%);height:90vh;max-height:95vh}
+.initiative-modal-box.modal-compact{width:min(750px,95%);height:auto;max-height:90vh}
+.initiative-modal-box.modal-wide{width:min(1050px,96%)}
+.audit6-modal-content{width:min(650px,96vw);max-height:88vh}
+.audit6-pdf-modal{width:min(1100px,96vw);height:88vh}
+
+.initiative-modal-header,
+.audit6-modal-header,
+.audit6-pdf-toolbar{
+  min-height:3.4rem;padding:.7rem 1.1rem;
+  display:flex;align-items:center;justify-content:space-between;gap:.8rem;
+  background:var(--navy-950);color:#fff;
+}
+.initiative-modal-header strong{font-size:.95rem;letter-spacing:.02em}
+.audit6-modal-header h2,
+.audit6-pdf-toolbar h2{margin:0;font-size:1rem;color:#fff}
+.modal-actions{display:flex;align-items:center;gap:.9rem}
+
+.initiative-modal-header a,
+.audit6-open-tab{
+  color:#fff;text-decoration:none;white-space:nowrap;font-size:.75rem;
+  padding:.4rem .7rem;border:1px solid rgba(255,255,255,.4);border-radius:6px;
+  transition:background .2s;
+}
+.initiative-modal-header a:hover,.audit6-open-tab:hover{background:rgba(255,255,255,.14)}
+.audit6-pdf-actions{display:flex;align-items:center;gap:.5rem}
+
+.modal-close,.audit6-close{
+  flex-shrink:0;width:2.1rem;height:2.1rem;border:0;border-radius:50%;
+  background:rgba(255,255,255,.16);color:#fff;font-size:1.4rem;line-height:1;
+  cursor:pointer;transition:background .2s;
+}
+.modal-close:hover,.audit6-close:hover{background:#D9534F}
+
+.modal-frame{width:100%;flex:1;border:0;background:#E2E8F0}
+.audit6-pdf-frame{width:100%;flex:1;border:0;background:#E2E8F0}
+
+.modal-pad{padding:1.5rem}
+.modal-pad > p{margin:0 0 1rem;color:var(--text)}
+
+.month-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.month-report-button{
+  display:flex;flex-direction:column;align-items:center;gap:.5rem;
+  padding:1.3rem .5rem;border:1px solid var(--line);border-radius:var(--radius-sm);
+  background:var(--wash);color:var(--heading);cursor:pointer;transition:.2s ease;
+}
+.month-report-button:hover{background:var(--surface-2);border-color:var(--blue);transform:translateY(-3px)}
+.month-report-button span{font-size:1.9rem}
+.month-report-button small{font-size:.65rem;font-weight:700;letter-spacing:.06em;color:var(--blue)}
+
+.drug-tabs{display:flex;background:var(--wash);border-bottom:1px solid var(--line)}
+.drug-tab{
+  flex:1;padding:.9rem;border:0;border-bottom:3px solid transparent;
+  background:transparent;color:var(--muted);font-weight:700;letter-spacing:.06em;cursor:pointer;
+}
+.drug-tab:hover{background:var(--surface-2)}
+.drug-tab.active{background:var(--surface);color:var(--blue);border-bottom-color:var(--blue)}
+.drug-panel{flex:1;overflow-y:auto;background:var(--surface);color:var(--text)}
+.drug-document{padding:1.8rem;text-align:center}
+.drug-document p{color:var(--muted)}
+.drug-note{margin-top:1rem;font-size:.75rem;color:var(--muted)}
+.drug-document-link{
+  display:inline-block;padding:.9rem 1.6rem;border-radius:8px;
+  background:var(--navy);color:#fff;text-decoration:none;font-weight:700;
+  transition:background .2s;
+}
+.drug-document-link:hover{background:var(--blue)}
+
+.evidence-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.1rem}
+.evidence-item{border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden;background:var(--wash)}
+.evidence-item img,.evidence-item video{
+  display:block;width:100%;height:200px;object-fit:contain;background:#111;
+}
+.evidence-item p{margin:0;padding:.55rem;text-align:center;font-size:.8rem;color:var(--text)}
+
+.audit6-report-list{display:flex;flex-direction:column;gap:.65rem;padding:1.1rem;overflow-y:auto}
+.audit6-report-button{
+  display:flex;align-items:center;gap:.9rem;width:100%;padding:.9rem 1rem;
+  text-align:left;border:1px solid var(--line);border-radius:var(--radius-sm);
+  background:var(--wash);color:var(--heading);font-size:.9rem;font-weight:700;
+  cursor:pointer;transition:.2s ease;
+}
+.audit6-report-button:hover{background:var(--surface-2);border-color:var(--blue);transform:translateX(3px)}
+.audit6-report-button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.audit6-pdf-icon{flex-shrink:0;font-size:1.4rem;color:#D32F2F}
+.audit6-report-arrow{margin-left:auto;font-size:1.2rem;color:var(--muted)}
+
+
+/* ---------- 12. CONTROLS, RESPONSIVE, PRINT ---------- */
+
+.controls{
+  position:absolute;z-index:20;right:1.4rem;bottom:.9rem;
+  display:flex;align-items:center;gap:.4rem;padding:.3rem;
+  background:rgba(255,255,255,.92);border:1px solid var(--line);
+  border-radius:999px;box-shadow:0 4px 14px rgba(23,54,93,.12);
+  backdrop-filter:blur(6px);
+}
+.ctrl{
+  width:2.3rem;height:2.3rem;border:0;border-radius:50%;
+  background:transparent;color:var(--heading);cursor:pointer;font-size:1rem;
+  transition:background .2s,color .2s;
+}
+.ctrl:hover:not(:disabled){background:var(--navy);color:#fff}
+.ctrl:disabled{opacity:.35;cursor:default}
+.ctrl:focus-visible{outline:3px solid var(--cyan);outline-offset:1px}
+.counter{
+  min-width:3.6rem;text-align:center;font-size:.78rem;font-weight:700;
+  color:var(--muted);font-variant-numeric:tabular-nums;
+}
+
+.progress{position:absolute;z-index:30;left:0;bottom:0;width:100%;height:4px;background:#DDEBC9}
+.progress span{
+  display:block;height:100%;width:12.5%;
+  background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .3s;
+}
+
+/* Tablet & small laptop */
+@media (max-width:1000px){
+  .grid.three,.grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stage-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stage-line{display:none}
+  .plan-grid{grid-template-columns:1fr 1fr}
+  .plan-col:first-child{grid-column:1/-1}
+}
+
+/* Mobile */
+@media (max-width:800px){
+  .slide{padding:1.8rem 1.25rem 4.6rem}
+  .leader{flex-direction:column;align-items:flex-start;gap:.7rem}
+  .leader-text{padding-left:0;border-left:0}
+  .split,.audit6-grid,.plan-grid{grid-template-columns:1fr}
+  .goal{flex-direction:column;text-align:center}
+  .goal-text{padding-left:0;border-left:0}
+  .month-grid{grid-template-columns:1fr}
+  .initiative-modal-header{font-size:.8rem}
+  .audit6-pdf-modal{height:90vh}
+  .audit6-pdf-toolbar h2{font-size:.8rem}
+}
+@media (max-width:520px){
+  .grid.two,.grid.three,.grid.four,.stage-grid{grid-template-columns:1fr}
+  .cycle{justify-content:center}
+  .controls{right:.8rem;bottom:.6rem}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+@media print{
+  @page{size:16/9;margin:0}
+  html,body{overflow:visible}
+  .controls,.progress{display:none}
 }
 
 
-/* COVER IMAGE */
+/* ---------- 13. CARD COLOUR THEMING (Pista Green) ---------- */
 
-.cover-image {
-    position: absolute;
+/* Slide 02 – coordinator cards: soft tint fading from the accent colour */
+.coord{
+  background:linear-gradient(180deg,var(--c-soft,#fff) 0%,#fff 38%);
+  border-color:color-mix(in srgb,var(--accent) 30%,#fff);
+}
+.coord.accent-green{--c-soft:var(--c-green-soft)}
+.coord.accent-orange{--c-soft:var(--c-orange-soft)}
+.coord{--c-soft:var(--c-blue-soft)}
+.coord-body{border-top-color:color-mix(in srgb,var(--accent) 25%,#fff)}
+.coord .subbox{background:#fff;border-color:color-mix(in srgb,var(--accent) 25%,#fff)}
 
-    top: 0;
-    left: 0;
+/* Slide 03 – calendar stage cards */
+.stage{background:linear-gradient(180deg,#fff 0%,var(--c-soft) 100%)}
+.stage-num{background:#fff;border:1px solid var(--c)}
 
-    width: 100%;
-    height: 100%;
+/* Slide 05 – link cards inside the coloured panels */
+.link-card{border-left:5px solid transparent}
+.panel-blue .link-card{border-left-color:#9BCB6A}
+.panel-green .link-card{border-left-color:#2F6B45}
+.link-card:hover{background:#FAFFF3}
 
-    display: block;
+/* Slide 06 – audit cards */
+.audit6-card{background:linear-gradient(180deg,#fff 0%,var(--c-soft) 100%);border-color:color-mix(in srgb,var(--c) 28%,#fff)}
 
-    /* Fill complete screen */
-    object-fit: fill;
-    object-position: center;
+/* Slide 07 – plan columns */
+.plan-col{background:linear-gradient(180deg,var(--c-soft) 0,#fff 14rem);border-color:color-mix(in srgb,var(--c) 25%,#fff)}
+.item{background:#fff;border:1px solid color-mix(in srgb,var(--c) 22%,#fff);border-left:4px solid var(--c)}
+.org-box{background:#fff;border-color:color-mix(in srgb,var(--c-blue) 25%,#fff)}
+.org-node.top{background:linear-gradient(100deg,var(--navy-950),var(--navy))}
+.org-node.cell{background:linear-gradient(100deg,var(--c-green),#8ED444)}
+
+
+/* ---------- 14. BRIGHT CARD STYLE ---------- */
+
+.card,.coord,.stage,.audit6-card,.plan-col,.panel,.leader{border-radius:18px}
+.coord,.audit6-card,.plan-col,.stage{
+  box-shadow:0 2px 4px rgba(30,120,50,.08),0 12px 28px rgba(60,170,50,.16);
+}
+.coord{background:linear-gradient(180deg,var(--c-soft) 0%,#fff 45%);border-width:1.5px}
+.stage{border-width:2px}
+.stage-head,.audit6-card-header{
+  background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 70%,#fff));
+}
+.stage-icon{box-shadow:0 0 0 .4rem var(--c-soft),0 6px 14px color-mix(in srgb,var(--c) 40%,transparent)}
+.audit6-card{border-width:1.5px}
+.link-card{border-radius:14px;box-shadow:0 6px 16px rgba(0,60,20,.18)}
+.item{border-radius:12px;box-shadow:0 3px 10px rgba(60,170,50,.10)}
+.goal,.audit6-bottom{background:linear-gradient(90deg,#E4F8C8,#F3FCE2);border-color:#BDE68E}
+.cycle-badge{background:linear-gradient(100deg,var(--navy-950),var(--navy))}
+.pre-semester-card:hover,.policy-card:hover,.initiative-card:hover{box-shadow:0 18px 38px rgba(60,170,50,.28)}
+
+/* Slide 02 fine-fit */
+.coord{padding:1rem 1.3rem}
+.coord .checklist li{margin-bottom:.14rem}
+
+
+/* ---------- 15. OUTLINED CARD STYLE (coloured borders, white fills) ---------- */
+
+/* Slide 02 – leadership banner & coordinator cards */
+.leader{background:#fff;color:var(--ink);border:2.5px solid var(--navy-950)}
+.leader h3{color:var(--heading)}
+.leader p{color:var(--text)}
+.leader .pill{background:#fff;color:var(--navy-950);border:1.5px solid var(--navy-950)}
+.leader-text{border-left-color:var(--line)}
+.coord{background:#fff;border:2.5px solid var(--accent);border-top-width:6px}
+
+/* Slide 03 – calendar stages */
+.cycle-badge{background:#fff;color:var(--navy-950);border:2px solid var(--navy-950)}
+.stage{background:#fff;border:2.5px solid var(--c)}
+.stage-head{background:#fff;color:var(--c);border-bottom:2.5px solid var(--c)}
+.stage-icon{background:#fff;color:var(--c);border:3px solid var(--c);box-shadow:0 0 0 .4rem var(--c-soft)}
+.goal,.audit6-bottom{background:#fff;border:2px solid var(--cyan)}
+
+/* Slide 05 – panels and link cards */
+.panel{background:#fff;color:var(--ink);box-shadow:var(--shadow)}
+.panel-blue{background:#fff;border:3px solid var(--c-blue)}
+.panel-green{background:#fff;border:3px solid var(--c-green)}
+.panel-blue .panel-title{color:var(--c-blue)}
+.panel-green .panel-title{color:var(--c-green)}
+.panel-blue .panel-title::after{background:var(--c-blue)}
+.panel-green .panel-title::after{background:var(--c-green)}
+.panel-blue .link-card{background:#fff;border:2px solid var(--c-blue);border-left:6px solid var(--c-blue);box-shadow:none}
+.panel-green .link-card{background:#fff;border:2px solid var(--c-green);border-left:6px solid var(--c-green);box-shadow:none}
+.link-card:hover{background:var(--c-soft,#F6FDEA);box-shadow:var(--shadow-hover)}
+.panel-blue .link-card:hover{background:var(--c-blue-soft)}
+.panel-green .link-card:hover{background:var(--c-green-soft)}
+
+/* Slide 06 – audit cards */
+.audit6-card{background:#fff;border:2.5px solid var(--c)}
+.audit6-card-header{background:#fff;color:var(--c);border-bottom:2.5px solid var(--c)}
+
+/* Slide 07 – plan columns & org chart */
+.plan-col{background:#fff;border:2.5px solid var(--c);border-top-width:6px}
+.item{background:#fff;border:2px solid var(--c);border-left-width:6px;box-shadow:none}
+.item .badge{background:#fff;color:var(--c);border:1.5px solid var(--c)}
+.org-node{background:#fff;color:var(--heading);border:2.5px solid var(--c-blue)}
+.org-node small{opacity:1;color:var(--muted)}
+.org-node.top{background:#fff;border-color:var(--navy-950)}
+.org-node.coord-lead{background:#fff;border-color:var(--c-blue)}
+.org-node.cell{background:#fff;border-color:var(--c-green)}
+.org-box{background:#fff;border:2px solid var(--c-blue)}
+
+/* Slide 02 fine-fit */
+.leader{padding:.8rem 1.4rem;margin-bottom:.9rem}
+
+
+/* ---------- 16. TYPOGRAPHY ENHANCEMENT (larger, sharper, professional) ----------
+   Typography-only overrides: font families, sizes, weights, spacing.
+   No layout logic, markup or behaviour is changed.                         */
+
+:root{
+  --font-head:"Poppins","Inter","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --font-body:"Inter","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+}
+html,body{font-family:var(--font-body);text-rendering:optimizeLegibility;font-feature-settings:"kern","liga"}
+h1,h2,h3,h4,.slide-title,.coord-name,.stage-head,.panel-title,.plan-title,
+.audit6-card-header,.cycle-badge,.pill,.kicker,.goal-label,.link-main strong,.org-node,.end h2{
+  font-family:var(--font-head);
 }
 
+/* Titles */
+.slide-title{font-size:clamp(2rem,3.3vw,3rem);font-weight:700;letter-spacing:-.015em;line-height:1.12}
+.slide-sub{font-size:1.02rem;font-weight:600;letter-spacing:.14em}
+.slide-head{margin-bottom:1.1rem;padding-bottom:.8rem}
+.slide-head::after{width:6rem;height:4px}
 
-/* FULL SCREEN SUPPORT */
+/* Shared */
+.pill{font-size:.74rem;font-weight:700;letter-spacing:.1em;padding:.35rem .85rem}
+.checklist{font-size:.95rem;line-height:1.42}
+.checklist li{padding-left:1.15rem;margin-bottom:.12rem}
+.checklist ul li{font-size:.92em}
 
-@media screen {
+/* Slide 02 – composition */
+.leader{padding:.7rem 1.4rem;margin-bottom:.8rem}
+.leader h3{font-size:1.45rem;font-weight:700}
+.leader p{font-size:.98rem;line-height:1.45}
+.coord{padding:.85rem 1.2rem}
+.coord-name{font-size:1.55rem;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.coord-role{font-size:1.02rem;font-weight:600;margin-bottom:.6rem;line-height:1.3}
+.coord-body{padding-top:.55rem}
+.coord-body h4{font-size:.8rem;font-weight:700;letter-spacing:.1em;margin-bottom:.25rem}
+.coord-body > p{font-size:.95rem;line-height:1.45;margin-bottom:.35rem}
+.coord .checklist{font-size:1rem;line-height:1.36}
+.coord .checklist ul li{font-size:.94em}
+.coord .checklist li{margin-bottom:.05rem}
+.subbox{padding:.5rem .8rem;margin-bottom:.5rem}
 
-    html,
-    body,
-    .presentation,
-    .slide {
-        width: 100%;
-        height: 100%;
-    }
+/* Slide 03 – calendar */
+.cycle-badge{font-size:.82rem;font-weight:700;letter-spacing:.12em}
+.cycle-steps{font-size:.95rem;font-weight:700;letter-spacing:.06em}
+.stage-head{font-size:1.25rem;font-weight:700;letter-spacing:.05em}
+.stage-num{font-size:.9rem;font-weight:700}
+.stage-body h3{font-size:1.3rem;font-weight:700;letter-spacing:.01em;line-height:1.25}
+.stage-body p{font-size:1.02rem;line-height:1.5}
+.stage-body .checklist{font-size:1.02rem;line-height:1.45}
+.goal-label{font-size:1.1rem;font-weight:700;letter-spacing:.08em}
+.goal-text{font-size:1.02rem;line-height:1.5}
+.goal-icon{font-size:1.9rem}
 
+/* Slide 05 – policies & initiatives */
+.panel-title{font-size:1.3rem;font-weight:700;letter-spacing:.12em}
+.link-idx{font-size:1.1rem;font-weight:700;width:3.1rem;height:3.1rem}
+.link-main strong{font-size:1.32rem;font-weight:600;line-height:1.3}
+.link-meta{font-size:1rem;font-weight:500}
+.link-hint{font-size:.82rem;font-weight:700;letter-spacing:.06em}
+.closing-note strong{font-size:.88rem;font-weight:700;letter-spacing:.14em}
+.closing-note p{font-size:.98rem}
+
+/* Slide 06 – audit observations */
+.audit6-card-header{font-size:1.25rem;font-weight:700;letter-spacing:.04em}
+.audit6-card-body p{font-size:1.1rem;line-height:1.55}
+.audit6-card-footer{font-size:.78rem;font-weight:700;letter-spacing:.08em}
+.audit6-click-hint{font-size:.88rem;font-weight:700}
+.audit6-bottom strong{font-size:.9rem;font-weight:700;letter-spacing:.12em}
+.audit6-bottom span{font-size:1rem}
+
+/* Slide 07 – the way forward */
+.plan-title{font-size:1.3rem;font-weight:700}
+.item h3{font-size:1.18rem;font-weight:600;line-height:1.3}
+.item p{font-size:.95rem;line-height:1.5}
+.item .badge{font-size:.72rem;font-weight:700;letter-spacing:.05em}
+.org-node{font-size:.95rem;font-weight:600}
+.org-node small{font-size:.8rem;font-weight:500}
+.org-box b{font-size:.92rem;font-weight:600}
+.org-box span{font-size:.8rem;line-height:1.35}
+
+/* Slide 08 – closing */
+.kicker{font-size:.95rem;font-weight:700;letter-spacing:.2em}
+.end h2{font-size:clamp(2.4rem,4.6vw,4.1rem);font-weight:700;letter-spacing:-.025em}
+.lead{font-size:clamp(1.1rem,1.6vw,1.45rem);line-height:1.6}
+.tag{font-size:.92rem;font-weight:600;padding:.6rem 1.3rem}
+.thanks{font-size:.95rem;font-weight:600;letter-spacing:.22em}
+.footer{font-size:.75rem;font-weight:500}
+
+/* Modals & controls */
+.initiative-modal-header strong{font-size:1.05rem;font-weight:600}
+.audit6-modal-header h2,.audit6-pdf-toolbar h2{font-size:1.1rem;font-weight:600}
+.initiative-modal-header a,.audit6-open-tab{font-size:.82rem;font-weight:600}
+.modal-pad > p{font-size:1rem}
+.month-report-button strong{font-size:1.05rem}
+.month-report-button small{font-size:.74rem}
+.drug-tab{font-size:.92rem}
+.audit6-report-button{font-size:1rem}
+.counter{font-size:.86rem;font-weight:600}
+
+/* Fine-tuning after fit-testing */
+.slide-head .slide-sub[style]{font-size:1.1rem!important;font-weight:500!important;line-height:1.4}
+.stage-body h3{font-size:1.35rem}
+.stage-body p,.stage-body .checklist{font-size:1.1rem}
+.org-box span{font-size:.84rem}
+.item p{font-size:1rem}
+
+
+/* ---------- 17. GENERIC DOCUMENT VIEWER ("View Documents" buttons) ---------- */
+
+/* Button placed on a card */
+.doc-view-btn{
+  --btn:var(--c,var(--blue));
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.42rem 1rem;border:2px solid var(--btn);border-radius:999px;
+  background:#fff;color:var(--heading);cursor:pointer;white-space:nowrap;
+  font-family:var(--font-head);font-size:.8rem;font-weight:700;letter-spacing:.05em;
+  transition:background .2s,transform .2s,box-shadow .2s;
+}
+.doc-view-btn:hover{
+  background:color-mix(in srgb,var(--btn) 16%,#fff);
+  transform:translateY(-1px);box-shadow:0 6px 14px color-mix(in srgb,var(--btn) 28%,transparent);
+}
+.doc-view-btn:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+
+.plan-head{
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:.5rem .8rem;margin-bottom:1rem;
+}
+.plan-head .plan-title{margin:0}
+.item-actions{
+  display:flex;align-items:center;flex-wrap:wrap;gap:.5rem .7rem;margin-top:.55rem;
+}
+.item-actions .badge{margin-top:0}
+
+/* Viewer window */
+.docs-modal [hidden]{display:none!important}
+.docs-box{
+  width:min(1100px,96vw);height:min(86vh,820px);
+  display:flex;flex-direction:column;overflow:hidden;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:0 20px 60px rgba(10,30,10,.45);
+}
+.docs-header,.docs-toolbar{
+  display:flex;align-items:center;justify-content:space-between;gap:.9rem;
+  padding:.7rem 1.1rem;background:var(--navy-950);color:#fff;
+}
+.docs-header{min-height:3.6rem}
+.docs-title{
+  font-family:var(--font-head);font-size:1.15rem;font-weight:600;letter-spacing:.01em;
+  min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.docs-toolbar{
+  background:var(--navy);border-top:1px solid rgba(255,255,255,.18);padding:.55rem 1.1rem;
+}
+.docs-filename{
+  flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-size:.95rem;font-weight:600;text-align:center;
+}
+.docs-back,.docs-open{
+  flex-shrink:0;color:#fff;text-decoration:none;white-space:nowrap;cursor:pointer;
+  background:transparent;padding:.4rem .8rem;border:1px solid rgba(255,255,255,.45);
+  border-radius:6px;font-size:.82rem;font-weight:600;transition:background .2s;
+}
+.docs-back:hover,.docs-open:hover{background:rgba(255,255,255,.16)}
+.docs-back:focus-visible,.docs-open:focus-visible,.docs-close:focus-visible{
+  outline:3px solid var(--cyan);outline-offset:2px;
 }
 
-
-/* PRESENTATION PRINT SETTINGS */
-
-@media print {
-
-    @page {
-        size: 16 / 9;
-        margin: 0;
-    }
-
-    html,
-    body {
-        width: 100%;
-        height: 100%;
-    }
-
-    .presentation,
-    .slide {
-        position: absolute;
-        width: 100%;
-        height: 100%;
-    }
-
+.docs-tabs{
+  display:flex;overflow-x:auto;background:var(--wash);border-bottom:1px solid var(--line);
+}
+.docs-tab{
+  flex:0 0 auto;display:flex;align-items:center;gap:.55rem;
+  padding:.85rem 1.4rem;border:0;border-bottom:3px solid transparent;background:transparent;
+  color:var(--muted);font-family:var(--font-head);font-size:.95rem;font-weight:600;cursor:pointer;
+}
+.docs-tab:hover{background:var(--surface-2)}
+.docs-tab.active{background:var(--surface);color:var(--heading);border-bottom-color:var(--blue)}
+.docs-tab:focus-visible{outline:3px solid var(--cyan);outline-offset:-3px}
+.docs-tab-count{
+  min-width:1.45rem;padding:.1rem .4rem;border-radius:999px;text-align:center;
+  background:var(--surface-2);color:var(--heading);font-size:.72rem;font-weight:700;
 }
 
-/* DURING-SEMESTER MODAL */
+.docs-body{flex:1;min-height:0;overflow-y:auto;background:var(--surface)}
+.docs-body--viewer{display:flex;overflow:hidden;background:#E2E8F0}
 
-.during-semester-card {
-  cursor: pointer;
-  transition: transform .2s ease, box-shadow .2s ease;
+.docs-list{list-style:none;margin:0;padding:1.1rem;display:grid;gap:.65rem}
+.docs-item{
+  display:flex;align-items:center;gap:1rem;width:100%;padding:.8rem 1rem;
+  text-align:left;border:1.5px solid var(--line);border-radius:var(--radius-sm);
+  background:var(--wash);color:var(--heading);cursor:pointer;
+  transition:background .2s,border-color .2s,transform .2s;
+}
+.docs-item:hover{background:var(--surface-2);border-color:var(--blue);transform:translateX(3px)}
+.docs-item:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.docs-item-name{flex:1;min-width:0;overflow-wrap:anywhere;font-size:1.02rem;font-weight:600;line-height:1.35}
+.docs-item-hint{flex-shrink:0;font-size:.76rem;font-weight:700;letter-spacing:.06em;color:var(--blue)}
+
+/* File-type badge */
+.docs-chip{
+  flex-shrink:0;min-width:3.2rem;padding:.4rem .5rem;border-radius:8px;text-align:center;
+  background:#6B7C70;color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.06em;
+}
+.docs-chip--pdf{background:#D32F2F}
+.docs-chip--word{background:#2B579A}
+.docs-chip--excel{background:#1D7A45}
+.docs-chip--slides{background:#C8501E}
+.docs-chip--image{background:#7B3FA0}
+.docs-chip--video{background:#0F7C8C}
+.docs-chip--audio{background:#B5651D}
+.docs-chip--text{background:#546E7A}
+.docs-chip--archive{background:#8D6E63}
+.docs-chip--large{min-width:5rem;padding:.8rem 1rem;font-size:1.1rem;border-radius:12px}
+
+/* Viewer content */
+.docs-frame{flex:1;width:100%;border:0;background:#E2E8F0}
+.docs-media{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;overflow:auto;background:#111}
+.docs-media img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+.docs-media video{max-width:100%;max-height:100%}
+.docs-media audio{width:min(560px,90%)}
+.docs-text{
+  flex:1;margin:0;padding:1.2rem 1.5rem;overflow:auto;white-space:pre-wrap;
+  background:#fff;color:var(--ink);font:.9rem/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;
 }
 
-.during-semester-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 24px rgba(76, 134, 28, .16);
+/* Messages & download panel */
+.docs-message,.docs-fallback{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:.6rem;min-height:100%;padding:2rem;text-align:center;
+}
+.docs-fallback{flex:1;background:var(--surface)}
+.docs-message-text{margin:0;font-size:1.15rem;font-weight:600;color:var(--heading)}
+.docs-message-hint,.docs-fallback-text{margin:0;max-width:34rem;font-size:.98rem;line-height:1.55;color:var(--muted)}
+.docs-message--error .docs-message-text{color:#B3261E}
+.docs-fallback-name{margin:.5rem 0 0;font-size:1.3rem;color:var(--heading);overflow-wrap:anywhere}
+.docs-download{
+  display:inline-block;margin-top:.6rem;padding:.8rem 1.6rem;border-radius:999px;
+  background:var(--navy);color:#fff;text-decoration:none;font-weight:700;transition:background .2s;
+}
+.docs-download:hover{background:var(--blue)}
+
+@media (max-width:800px){
+  .docs-box{height:92vh}
+  .docs-toolbar{flex-wrap:wrap}
+  .docs-filename{order:3;flex-basis:100%;text-align:left}
+  .docs-item-hint{display:none}
 }
 
-.during-semester-card:focus-visible {
-  outline: 3px solid #4C861C;
-  outline-offset: 3px;
-}
+/* Slide 07 – fit-to-screen with the added View Documents buttons */
+.doc-view-btn{padding:.3rem .85rem;font-size:.74rem;border-width:1.5px}
+.plan-col{padding:1rem 1.15rem}
+.plan-head{margin-bottom:.75rem}
+.plan-title{margin-bottom:.75rem}
+.plan-head .plan-title{margin-bottom:0}
+.item{padding:.65rem 1rem;margin-bottom:.6rem}
+.item h3{font-size:1.1rem;margin-bottom:.3rem}
+.item p{font-size:.94rem;line-height:1.42}
+.item-actions{margin-top:.45rem;gap:.4rem .6rem}
+.org-node{padding:.55rem .6rem}
+.org-arrow{line-height:1.3}
+.org-box{min-height:3.7rem;padding:.45rem .5rem}
+.org-grid{gap:.45rem}
 
-.during-modal-content {
-  width: min(850px, 96vw);
-  background: #ffffff;
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, .3);
+/* Slide 07 – org-chart blocks are buttons that open their document folder */
+.org-btn{
+  position:relative;display:flex;flex-direction:column;justify-content:center;
+  width:100%;margin:0;cursor:pointer;appearance:none;-webkit-appearance:none;
+  font-family:var(--font-head);line-height:inherit;
+  transition:background .2s,transform .2s,box-shadow .2s,border-color .2s;
 }
-
-.during-tabs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  padding: 22px;
+.org-node.org-btn{display:block}
+.org-btn::after{
+  content:"↗";position:absolute;top:.3rem;right:.5rem;
+  font-size:.8rem;font-weight:700;line-height:1;color:var(--muted);
+  transition:color .2s,transform .2s;
 }
-
-.during-tab {
-  min-height: 125px;
-  padding: 16px 10px;
-  border: 1px solid #dce5ed;
-  border-radius: 10px;
-  background: #f8fafc;
-  color: #163d70;
-  font-weight: 800;
-  font-size: 14px;
-  cursor: pointer;
-  transition: .2s ease;
+.org-btn:hover{
+  transform:translateY(-2px);
+  background:color-mix(in srgb,var(--c-blue) 10%,#fff);
+  box-shadow:0 8px 18px rgba(60,170,50,.22);
 }
+.org-btn.top:hover{background:color-mix(in srgb,var(--navy-950) 8%,#fff)}
+.org-btn:hover::after{color:var(--heading);transform:translate(1px,-1px)}
+.org-btn:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.org-box.org-btn b{font-family:var(--font-head)}
+.org-box.org-btn span{font-family:var(--font-body)}
 
-.during-tab:hover {
-  background: #edf4fb;
-  border-color: #4C861C;
-  transform: translateY(-3px);
-}
-
-.during-tab.active {
-  background: #4C861C;
-  color: #ffffff;
-  border-color: #4C861C;
-  box-shadow: 0 5px 14px rgba(76, 134, 28, .2);
-}
-
-.during-tab-icon {
-  display: block;
-  font-size: 27px;
-  margin-bottom: 12px;
-}
-
-.during-placeholder {
-  margin: 0 22px 22px;
-  padding: 17px;
-  border: 1px dashed #cbd5e1;
-  border-radius: 9px;
-  background: #f8fafc;
-  text-align: center;
-  color: #64748b;
-  font-size: 13px;
-}
-
-@media (max-width: 600px) {
-  .during-tabs {
-    grid-template-columns: 1fr;
-  }
-
-  .during-tab {
-    min-height: 85px;
-  }
-}
+/* Slide 06 – footer row now holds the View Documents button */
+.audit6-card-footer{min-height:2rem}

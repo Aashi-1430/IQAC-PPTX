@@ -1,265 +1,79 @@
+<!-- ==========================================================
+     SLIDE 07: THE WAY FORWARD — NEW COMPOSITION, INITIATIVES, POLICIES
+     File: slides/07-next-semester-plan.html
+     Common styling: ../css/styles.css
+     ========================================================== -->
 
 <section class="slide">
 
-  <!-- =========================================
-       SLIDE 7: THE WAY FORWARD
-       ========================================= -->
-
-  <!-- <div class="kicker">IQAC QUALITY REVIEW</div> -->
-
-  <h1>The Way Forward</h1>
-
-  <p class="slide-subtitle">
-    Strengthening institutional quality through a structured,
-    coordinated and accountable IQAC framework.
-  </p>
+  <header class="slide-head">
+    <h1 class="slide-title">The Way Forward</h1>
+    <p class="slide-sub" style="text-transform:none;letter-spacing:.01em;font-size:.95rem;font-weight:500;">
+      Strengthening institutional quality through a structured,
+      coordinated and accountable IQAC framework.
+    </p>
+  </header>
 
 
-  <!-- =========================================
-       MAIN THREE-COLUMN LAYOUT
-       ========================================= -->
-
-  <div style="
-    display: grid;
-    grid-template-columns: 1.25fr 1fr 0.85fr;
-    gap: 22px;
-    align-items: stretch;
-    margin-top: 25px;
-  ">
-
+  <div class="plan-grid">
 
     <!-- =========================================
          COLUMN 1: NEW IQAC COMPOSITION
          ========================================= -->
 
-    <div class="card" style="
-      padding: 20px;
-      border-top: 5px solid #164B82;
-    ">
+    <div class="card plan-col">
 
-      <h2 style="color:#164B82; margin-bottom:18px;">
-        01. New IQAC Composition
-      </h2>
+      <h2 class="plan-title">01. New IQAC Composition</h2>
 
-      <!-- Project Director -->
-
-      <div style="
-        background:#061A3A;
-        color:white;
-        text-align:center;
-        padding:13px 10px;
-        border-radius:9px;
-        font-weight:700;
-      ">
+      <button type="button" class="org-node org-btn top"
+        data-docs-folder="project-director" data-docs-title="Project Director" aria-label="View documents for Project Director">
         PROJECT DIRECTOR
+        <small>Overall Head</small>
+      </button>
 
-        <div style="
-          font-size:11px;
-          font-weight:400;
-          color:#DCE8F7;
-          margin-top:4px;
-        ">
-          Overall Head
-        </div>
-      </div>
+      <div class="org-arrow">↓</div>
 
-      <!-- Connecting Arrow -->
-
-      <div style="
-        text-align:center;
-        color:#164B82;
-        font-size:25px;
-        line-height:1.4;
-      ">
-        ↓
-      </div>
-
-      <!-- Overall Coordinator -->
-
-      <div style="
-        background:#164B82;
-        color:white;
-        text-align:center;
-        padding:14px 10px;
-        border-radius:9px;
-        font-weight:700;
-      ">
+      <button type="button" class="org-node org-btn coord-lead"
+        data-docs-folder="aashish-sharma" data-docs-title="Aashish Sharma – Overall Coordinator" aria-label="View documents for Aashish Sharma – Overall Coordinator">
         AASHISH SHARMA
+        <small>Overall Coordinator</small>
+      </button>
 
-        <div style="
-          font-size:12px;
-          font-weight:500;
-          color:#E4F0FF;
-          margin-top:4px;
-        ">
-          Overall Coordinator
-        </div>
-      </div>
+      <div class="org-arrow">↓</div>
 
-      <!-- Connecting Arrow -->
+      <div class="org-grid">
 
-      <div style="
-        text-align:center;
-        color:#164B82;
-        font-size:25px;
-        line-height:1.4;
-      ">
-        ↓
-      </div>
+        <button type="button" class="org-box org-btn"
+          data-docs-folder="harsimran-singh" data-docs-title="Harsimran Singh – Examination &amp; ERP" aria-label="View documents for Harsimran Singh – Examination &amp; ERP">
+          <b>Harsimran Singh</b>
+          <span>Examination<br>&amp; ERP</span>
+        </button>
 
-      <!-- Coordinator Branches -->
+        <button type="button" class="org-box org-btn"
+          data-docs-folder="coordinator-2" data-docs-title="Coordinator 2 – Academics" aria-label="View documents for Coordinator 2 – Academics">
+          <b>Coordinator 2</b>
+          <span>Academics</span>
+        </button>
 
-      <div style="
-        display:grid;
-        grid-template-columns:repeat(2, minmax(0, 1fr));
-        gap:9px;
-        position:relative;
-      ">
+        <button type="button" class="org-box org-btn"
+          data-docs-folder="coordinator-3" data-docs-title="Coordinator 3 – Data Collection, Verification, Analysis &amp; Reports" aria-label="View documents for Coordinator 3 – Data Collection, Verification, Analysis &amp; Reports">
+          <b>Coordinator 3</b>
+          <span>Data Collection, Verification, Analysis &amp; Reports</span>
+        </button>
 
-        <!-- Coordinator 1 -->
-
-        <div style="
-          background:#EAF2FC;
-          border:1px solid #C9DCF2;
-          border-radius:8px;
-          padding:12px 8px;
-          text-align:center;
-          min-height:105px;
-        ">
-          <div style="
-            color:#123D69;
-            font-size:13px;
-            font-weight:700;
-          ">
-            Harsimran Singh
-          </div>
-
-          <div style="
-            color:#45617E;
-            font-size:11px;
-            margin-top:6px;
-          ">
-            Examination
-            <br>& ERP
-          </div>
-        </div>
-
-        <!-- Coordinator 2 -->
-
-        <div style="
-          background:#EAF2FC;
-          border:1px solid #C9DCF2;
-          border-radius:8px;
-          padding:12px 8px;
-          text-align:center;
-          min-height:105px;
-        ">
-          <div style="
-            color:#123D69;
-            font-size:13px;
-            font-weight:700;
-          ">
-            Coordinator 2
-          </div>
-
-          <div style="
-            color:#45617E;
-            font-size:11px;
-            margin-top:6px;
-          ">
-            Academics
-          </div>
-        </div>
-
-        <!-- Coordinator 3 -->
-
-        <div style="
-          background:#EAF2FC;
-          border:1px solid #C9DCF2;
-          border-radius:8px;
-          padding:12px 8px;
-          text-align:center;
-          min-height:125px;
-        ">
-          <div style="
-            color:#123D69;
-            font-size:13px;
-            font-weight:700;
-          ">
-            Coordinator 3
-          </div>
-
-          <div style="
-            color:#45617E;
-            font-size:11px;
-            margin-top:6px;
-          ">
-            Data Collection,
-            Verification,
-            Analysis & Reports
-          </div>
-        </div>
-
-        <!-- Coordinators 4 and 5 -->
-
-        <div style="
-          background:#EAF2FC;
-          border:1px solid #C9DCF2;
-          border-radius:8px;
-          padding:12px 8px;
-          text-align:center;
-          min-height:125px;
-        ">
-          <div style="
-            color:#123D69;
-            font-size:13px;
-            font-weight:700;
-          ">
-            Coordinators 4 & 5
-          </div>
-
-          <div style="
-            color:#45617E;
-            font-size:11px;
-            margin-top:6px;
-          ">
-            Physical Audits
-          </div>
-        </div>
+        <button type="button" class="org-box org-btn"
+          data-docs-folder="coordinators-4-and-5" data-docs-title="Coordinators 4 &amp; 5 – Physical Audits" aria-label="View documents for Coordinators 4 &amp; 5 – Physical Audits">
+          <b>Coordinators 4 &amp; 5</b>
+          <span>Physical Audits</span>
+        </button>
 
       </div>
 
-      <!-- Connecting Arrow to DQAC -->
+      <div class="org-arrow green">↓</div>
 
-      <div style="
-        text-align:center;
-        color:#16805D;
-        font-size:25px;
-        line-height:1.5;
-      ">
-        ↓
-      </div>
-
-      <!-- DQAC -->
-
-      <div style="
-        background:#16805D;
-        color:white;
-        text-align:center;
-        padding:13px 10px;
-        border-radius:9px;
-        font-weight:700;
-      ">
+      <div class="org-node cell">
         DQAC
-
-        <div style="
-          font-size:11px;
-          font-weight:400;
-          color:#E4FFF3;
-          margin-top:4px;
-        ">
-          Departmental Quality Assurance Cell
-        </div>
+        <small>Departmental Quality Assurance Cell</small>
       </div>
 
     </div>
@@ -269,117 +83,42 @@
          COLUMN 2: NEW INITIATIVES
          ========================================= -->
 
-    <div class="card" style="
-      padding:20px;
-      border-top:5px solid #16805D;
-    ">
+    <div class="card plan-col col-green">
 
-      <h2 style="color:#16805D; margin-bottom:20px;">
-        02. New Initiatives
-      </h2>
+      <h2 class="plan-title">02. New Initiatives</h2>
 
-      <!-- Initiative 1 -->
-
-      <div style="
-        background:#EAF7F1;
-        border-left:4px solid #16805D;
-        border-radius:7px;
-        padding:15px;
-        margin-bottom:15px;
-      ">
-
-        <h3 style="
-          color:#126747;
-          font-size:16px;
-          margin:0 0 8px 0;
-        ">
-          Departmental Monthly Progress Reports
-        </h3>
-
-        <p style="
-          color:#45665A;
-          font-size:12px;
-          margin:0;
-          line-height:1.5;
-        ">
+      <div class="item">
+        <h3>Departmental Monthly Progress Reports</h3>
+        <p>
           Centralized monthly reporting system to monitor
           departmental performance.
         </p>
-
-        <div style="
-          display:inline-block;
-          background:#16805D;
-          color:white;
-          font-size:10px;
-          padding:5px 9px;
-          border-radius:20px;
-          margin-top:10px;
-          font-weight:600;
-        ">
-          BEST DEPARTMENT AWARD
+        <div class="item-actions">
+          <span class="badge">BEST DEPARTMENT AWARD</span>
+          <button type="button" class="doc-view-btn" data-docs-folder="departmental-monthly-progress-reports" data-docs-title="Departmental Monthly Progress Reports" aria-label="View documents for Departmental Monthly Progress Reports">View Documents <span aria-hidden="true">↗</span></button>
         </div>
-
       </div>
 
-
-      <!-- Initiative 2 -->
-
-      <div style="
-        background:#EAF7F1;
-        border-left:4px solid #16805D;
-        border-radius:7px;
-        padding:15px;
-        margin-bottom:15px;
-      ">
-
-        <h3 style="
-          color:#126747;
-          font-size:16px;
-          margin:0 0 8px 0;
-        ">
-          DQAC
-        </h3>
-
-        <p style="
-          color:#45665A;
-          font-size:12px;
-          margin:0;
-          line-height:1.5;
-        ">
+      <div class="item">
+        <h3>DQAC</h3>
+        <p>
           Departmental Quality Assurance Cell for smooth
           functioning and coordination of IQAC with Departments.
         </p>
-
+        <div class="item-actions">
+          <button type="button" class="doc-view-btn" data-docs-folder="dqac" data-docs-title="DQAC" aria-label="View documents for DQAC">View Documents <span aria-hidden="true">↗</span></button>
+        </div>
       </div>
 
-
-      <!-- Initiative 3 -->
-
-      <div style="
-        background:#EAF7F1;
-        border-left:4px solid #16805D;
-        border-radius:7px;
-        padding:15px;
-      ">
-
-        <h3 style="
-          color:#126747;
-          font-size:16px;
-          margin:0 0 8px 0;
-        ">
-          Pre-defined Targets for HoDs
-        </h3>
-
-        <p style="
-          color:#45665A;
-          font-size:12px;
-          margin:0;
-          line-height:1.5;
-        ">
+      <div class="item">
+        <h3>Pre-defined Targets for HoDs</h3>
+        <p>
           Clear departmental targets to strengthen
           accountability and measurable performance.
         </p>
-
+        <div class="item-actions">
+          <button type="button" class="doc-view-btn" data-docs-folder="predefined-targets-for-hods" data-docs-title="Pre-defined Targets for HoDs" aria-label="View documents for Pre-defined Targets for HoDs">View Documents <span aria-hidden="true">↗</span></button>
+        </div>
       </div>
 
     </div>
@@ -389,113 +128,33 @@
          COLUMN 3: NEW POLICIES
          ========================================= -->
 
-    <div class="card" style="
-      padding:20px;
-      border-top:5px solid #D88A19;
-    ">
+    <div class="card plan-col col-orange">
 
-      <h2 style="color:#B87512; margin-bottom:20px;">
-        03. New Policies
-      </h2>
+      <h2 class="plan-title">03. New Policies</h2>
 
-      <!-- Policy 1 -->
-
-      <div style="
-        background:#FFF5E5;
-        border-left:4px solid #D88A19;
-        border-radius:7px;
-        padding:15px;
-        margin-bottom:15px;
-      ">
-
-        <div style="
-          color:#9B6210;
-          font-size:16px;
-          font-weight:700;
-          margin-bottom:8px;
-        ">
-          Teaching Load & Timetable Policy
-        </div>
-
-        <p style="
-          color:#80643A;
-          font-size:12px;
-          margin:0;
-          line-height:1.5;
-        ">
+      <div class="item">
+        <h3>Teaching Load &amp; Timetable Policy</h3>
+        <p>
           Standardized policy for teaching workload
           distribution and timetable management.
         </p>
-
+        <div class="item-actions">
+          <button type="button" class="doc-view-btn" data-docs-folder="teaching-load-and-timetable-policy" data-docs-title="Teaching Load &amp; Timetable Policy" aria-label="View documents for Teaching Load &amp; Timetable Policy">View Documents <span aria-hidden="true">↗</span></button>
+        </div>
       </div>
 
-
-      <!-- Policy 2 -->
-
-      <div style="
-        background:#FFF5E5;
-        border-left:4px solid #D88A19;
-        border-radius:7px;
-        padding:15px;
-      ">
-
-        <div style="
-          color:#9B6210;
-          font-size:16px;
-          font-weight:700;
-          margin-bottom:8px;
-        ">
-          DCA Policy
-        </div>
-
-        <p style="
-          color:#80643A;
-          font-size:12px;
-          margin:0;
-          line-height:1.5;
-        ">
+      <div class="item">
+        <h3>DCA Policy</h3>
+        <p>
           Implementation of a defined DCA policy
           across the institution.
         </p>
-
+        <div class="item-actions">
+          <button type="button" class="doc-view-btn" data-docs-folder="dca-policy" data-docs-title="DCA Policy" aria-label="View documents for DCA Policy">View Documents <span aria-hidden="true">↗</span></button>
+        </div>
       </div>
 
     </div>
-
-  </div>
-
-
-  <!-- =========================================
-       BOTTOM MESSAGE
-       ========================================= -->
-
-  <div class="footer" style="
-    margin-top:22px;
-    text-align:center;
-  ">
-
-    <!-- <div style="
-      color:#164B82;
-      font-size:17px;
-      font-weight:800;
-      letter-spacing:1px;
-    ">
-      A MORE STRUCTURED & ACCOUNTABLE IQAC
-    </div> -->
-
-    <!-- <div style="
-      color:#66788C;
-      font-size:12px;
-      margin-top:6px;
-    ">
-      Defined responsibilities
-      &nbsp; | &nbsp;
-      Departmental coordination
-      &nbsp; | &nbsp;
-      Measurable targets
-      &nbsp; | &nbsp;
-      Standardized policies
-    </div> -->
 
   </div>
 
