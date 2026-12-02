@@ -1,0 +1,307 @@
+/* ==========================================================
+   SVIET IQAC PRESENTATION — GLOBAL STYLES
+   Edit this file to change colours, typography, cards,
+   layout, responsive behaviour and presentation controls.
+   ========================================================== */
+
+:root{
+  --navy:#17365d; --blue:#2588bd; --cyan:#54b8d6; --ink:#172b4d;
+  --muted:#64748b; --line:#e4ebf2; --paper:#ffffff; --wash:#f4f7fb;
+  --pale:#eaf4fa; --green:#27856a; --amber:#c58a25; --red:#bd5b5b;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink);background:var(--wash);overflow:hidden}
+button{font:inherit}
+.deck{height:100dvh;width:100vw;position:relative;background:linear-gradient(135deg,#fff 0%,#f5f8fc 100%)}
+.slide{position:absolute;inset:0;padding:clamp(28px,5vw,76px) clamp(24px,7vw,104px) 82px;display:flex;flex-direction:column;opacity:0;transform:translateX(34px) scale(.99);pointer-events:none;transition:opacity .42s ease,transform .42s ease;overflow:auto}
+.slide.active{opacity:1;transform:translateX(0) scale(1);pointer-events:auto}
+.slide:before{content:"";position:absolute;top:0;left:0;width:100%;height:6px;background:linear-gradient(90deg,var(--navy),var(--blue),var(--cyan))}
+.kicker{font-size:12px;letter-spacing:.19em;text-transform:uppercase;color:var(--blue);font-weight:800;margin-bottom:14px}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(42px,6vw,82px);line-height:1.02;letter-spacing:-.045em;color:var(--navy);max-width:900px;margin-bottom:22px}
+h2{font-size:clamp(32px,4vw,52px);letter-spacing:-.035em;color:var(--navy);margin-bottom:12px}
+h3{font-size:18px;color:var(--navy);margin-bottom:8px}
+.lead{font-size:clamp(17px,1.7vw,23px);line-height:1.55;color:#53657c;max-width:800px}
+.sub{color:var(--muted);font-size:14px;line-height:1.5}
+.tag{display:inline-flex;align-items:center;gap:8px;border:1px solid #d8e7f1;background:#f1f8fc;color:var(--navy);padding:8px 12px;border-radius:999px;font-size:12px;font-weight:700}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--cyan)}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:5vw;align-items:center;flex:1}
+.hero-mark{height:min(48vw,410px);min-height:260px;border-radius:28px;background:linear-gradient(145deg,#17365d,#1c628d 68%,#48a9c9);position:relative;overflow:hidden;display:grid;place-items:center;box-shadow:0 24px 60px #17365d25}
+.hero-mark:before,.hero-mark:after{content:"";position:absolute;border:1px solid #ffffff42;border-radius:50%;width:330px;height:330px}
+.hero-mark:after{width:470px;height:470px}
+.orbit{position:absolute;border:1px solid #ffffff65;border-radius:50%;width:220px;height:220px;animation:spin 18s linear infinite}
+.orbit:after{content:"";position:absolute;width:13px;height:13px;border-radius:50%;background:#8ce1f2;top:23px;left:32px;box-shadow:0 0 22px #8ce1f2}
+.mark-text{position:relative;text-align:center;color:white;z-index:1}
+.mark-text strong{display:block;font-size:clamp(54px,8vw,100px);letter-spacing:-.08em;line-height:1}
+.mark-text span{font-size:12px;letter-spacing:.28em;font-weight:700}
+@keyframes spin{to{transform:rotate(360deg)}}
+.footer{position:absolute;bottom:24px;left:clamp(24px,7vw,104px);right:clamp(24px,7vw,104px);display:flex;justify-content:space-between;align-items:center;color:#8190a3;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.footer b{color:var(--navy)}
+.grid{display:grid;gap:16px}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 26px #1b41600a}
+.card p{color:var(--muted);font-size:14px;line-height:1.5;margin:0}
+.num{font-size:34px;font-weight:800;color:var(--blue);letter-spacing:-.04em;margin-bottom:8px}
+.iconbox{width:38px;height:38px;border-radius:12px;background:var(--pale);display:grid;place-items:center;color:var(--blue);font-weight:900;margin-bottom:14px}
+.pill{font-size:11px;border-radius:999px;padding:5px 9px;background:#eef5f9;color:#32617d;font-weight:800;display:inline-block}
+.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.flow .node{padding:14px 18px;background:white;border:1px solid var(--line);border-radius:13px;font-weight:700;color:var(--navy)}
+.flow .arrow{color:var(--cyan);font-size:22px}
+.org{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:stretch;margin-top:20px}
+.org .wide{grid-column:1/-1;max-width:480px;justify-self:center;width:100%;text-align:center;background:var(--navy);color:white;border:0}
+.org .wide h3{color:white}
+.org .wide p{color:#d6e6f1}
+.org .role{border-top:3px solid var(--cyan)}
+.org .role h3{font-size:16px}
+.org .role p{font-size:13px}
+.metric{font-size:32px;color:var(--navy);font-weight:800;letter-spacing:-.04em}
+.metric-label{font-size:12px;color:var(--muted);line-height:1.4}
+.table{width:100%;border-collapse:separate;border-spacing:0;background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:13px}
+.table th{text-align:left;background:#edf4f9;color:var(--navy);padding:13px 15px;font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.table td{padding:13px 15px;border-top:1px solid var(--line);color:#53657c;vertical-align:top}
+.table td:first-child{font-weight:700;color:var(--navy)}
+.status{font-size:10px;font-weight:800;padding:5px 8px;border-radius:999px;display:inline-block;background:#fff4df;color:#986719}
+.status.done{background:#e8f5ef;color:#26775f}
+.status.pending{background:#fceeee;color:#a64e4e}
+.callout{border-left:4px solid var(--blue);background:#eef6fb;padding:18px 20px;border-radius:0 14px 14px 0;color:#36536c;line-height:1.55}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.step{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.step:before{content:"";display:block;width:9px;height:9px;border-radius:50%;background:var(--blue);margin-bottom:14px;box-shadow:0 0 0 5px #e6f3f9}
+.step strong{display:block;color:var(--navy);margin-bottom:7px}
+.step p{font-size:13px;color:var(--muted);line-height:1.45;margin:0}
+.bar{height:8px;background:#eaf0f5;border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:99px}
+.end{margin:auto;text-align:center;max-width:800px}
+.end h2{font-size:clamp(42px,6vw,76px)}
+.controls{position:absolute;z-index:20;right:28px;bottom:18px;display:flex;gap:8px;align-items:center}
+.ctrl{border:1px solid #d8e1ea;background:#fff;color:var(--navy);width:38px;height:38px;border-radius:50%;cursor:pointer;box-shadow:0 4px 14px #17365d12}
+.ctrl:hover{background:var(--navy);color:white}
+.counter{font-size:12px;color:#64748b;min-width:48px;text-align:center;font-variant-numeric:tabular-nums}
+.progress{position:absolute;z-index:30;bottom:0;left:0;height:3px;background:#e4edf4;width:100%}
+.progress span{display:block;height:100%;width:12.5%;background:var(--blue);transition:width .3s}
+.navhint{font-size:11px;color:#91a0b1;margin-top:22px}
+@media(max-width:800px){
+ .slide{padding:38px 24px 90px}
+ .hero{grid-template-columns:1fr}
+ .hero-mark{height:230px;min-height:230px}
+ .grid.three,.grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .org{grid-template-columns:1fr}
+ .org .wide{grid-column:auto}
+ .timeline{grid-template-columns:repeat(2,1fr)}
+ .footer{left:24px;right:24px}
+}
+@media(max-width:520px){
+ .grid.two,.grid.three,.grid.four{grid-template-columns:1fr}
+ .timeline{grid-template-columns:1fr}
+ h1{font-size:44px}
+ .controls{right:14px;bottom:12px}
+ .footer{bottom:20px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+
+
+/* =====================================================
+   SVIET IQAC PRESENTATION
+   SLIDE 01 - FULL SCREEN COVER
+   ===================================================== */
+
+
+/* GLOBAL RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* REMOVE DEFAULT BROWSER SPACING */
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    overflow: hidden;
+    background: #061f49;
+}
+
+
+/* PRESENTATION CONTAINER */
+
+.presentation {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100vw;
+    height: 100vh;
+
+    overflow: hidden;
+}
+
+
+/* SLIDE CONFIGURATION */
+
+.slide {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100vw;
+    height: 100vh;
+
+    overflow: hidden;
+}
+
+
+/* COVER IMAGE */
+
+.cover-image {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    /* Fill complete screen */
+    object-fit: fill;
+    object-position: center;
+}
+
+
+/* FULL SCREEN SUPPORT */
+
+@media screen {
+
+    html,
+    body,
+    .presentation,
+    .slide {
+        width: 100%;
+        height: 100%;
+    }
+
+}
+
+
+/* PRESENTATION PRINT SETTINGS */
+
+@media print {
+
+    @page {
+        size: 16 / 9;
+        margin: 0;
+    }
+
+    html,
+    body {
+        width: 100%;
+        height: 100%;
+    }
+
+    .presentation,
+    .slide {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+    }
+
+}
+
+/* DURING-SEMESTER MODAL */
+
+.during-semester-card {
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.during-semester-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(76, 134, 28, .16);
+}
+
+.during-semester-card:focus-visible {
+  outline: 3px solid #4C861C;
+  outline-offset: 3px;
+}
+
+.during-modal-content {
+  width: min(850px, 96vw);
+  background: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .3);
+}
+
+.during-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 22px;
+}
+
+.during-tab {
+  min-height: 125px;
+  padding: 16px 10px;
+  border: 1px solid #dce5ed;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #163d70;
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.during-tab:hover {
+  background: #edf4fb;
+  border-color: #4C861C;
+  transform: translateY(-3px);
+}
+
+.during-tab.active {
+  background: #4C861C;
+  color: #ffffff;
+  border-color: #4C861C;
+  box-shadow: 0 5px 14px rgba(76, 134, 28, .2);
+}
+
+.during-tab-icon {
+  display: block;
+  font-size: 27px;
+  margin-bottom: 12px;
+}
+
+.during-placeholder {
+  margin: 0 22px 22px;
+  padding: 17px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 9px;
+  background: #f8fafc;
+  text-align: center;
+  color: #64748b;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .during-tabs {
+    grid-template-columns: 1fr;
+  }
+
+  .during-tab {
+    min-height: 85px;
+  }
+}

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SVIET IQAC Institutional Quality Review">
+  <title>SVIET | IQAC Quality Review</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- MAIN PRESENTATION CONTAINER -->
+  <main class="deck" id="deck">
+
+    <!-- SLIDES ARE LOADED FROM THE SEPARATE FILES IN /slides -->
+    <div id="slides-container" aria-live="polite">
+      <p class="loading-message">Loading presentation…</p>
+    </div>
+
+    <!-- PRESENTATION NAVIGATION -->
+    <div class="controls" aria-label="Presentation controls">
+      <button class="ctrl" id="prev" type="button" aria-label="Previous slide">←</button>
+      <span class="counter" id="counter">01 / 08</span>
+      <button class="ctrl" id="next" type="button" aria-label="Next slide">→</button>
+    </div>
+
+    <!-- PRESENTATION PROGRESS -->
+    <div class="progress" aria-hidden="true">
+      <span id="progress"></span>
+    </div>
+  </main>
+
+  <script src="js/presentation.js" defer></script>
+</body>
+</html>

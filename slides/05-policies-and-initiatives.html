@@ -1,0 +1,581 @@
+
+<section class="slide">
+
+  <!-- SLIDE 5: POLICIES AND NEW INITIATIVES -->
+
+  <!-- <div class="kicker">INSTITUTIONAL QUALITY ENHANCEMENT</div> -->
+
+  <h1 style="text-align:center; margin-bottom:5px;">
+    POLICIES & NEW INITIATIVES
+  </h1>
+
+  <p style="text-align:center; font-size:17px; margin-top:0; letter-spacing:1.5px;">
+    STRENGTHENING ACADEMIC GOVERNANCE & QUALITY ASSURANCE
+  </p>
+
+  <div style="
+    display:grid;
+    grid-template-columns:1.4fr 1fr;
+    gap:24px;
+    margin-top:28px;
+    align-items:stretch;
+  ">
+
+    <!-- POLICIES COLUMN -->
+
+    <div style="
+      background:#174B87;
+      padding:22px;
+      border-radius:14px;
+      color:white;
+    ">
+
+      <h2 style="margin-top:0;">POLICIES</h2>
+
+      <div class="policy-card"
+        data-policy="policies/Academic-Fine-and-Disciplinary-Policy.pdf"
+        data-policy-title="Academic Fine and Disciplinary Policy"
+        role="button" tabindex="0"
+        style="background:white;color:#17365D;padding:17px;margin:13px 0;border-radius:9px;cursor:pointer;">
+
+        <strong>01. Academic Fine and Disciplinary Policy</strong>
+        <div style="font-size:12px;margin-top:7px;color:#174B87;">
+          CLICK TO VIEW DOCUMENT ↗
+        </div>
+      </div>
+
+      <div class="policy-card"
+        data-policy="policies/Academic-Performance-Monitoring-Policy.pdf"
+        data-policy-title="Academic Performance Monitoring & Improvement Policy"
+        role="button" tabindex="0"
+        style="background:white;color:#17365D;padding:17px;margin:13px 0;border-radius:9px;cursor:pointer;">
+
+        <strong>02. Academic Performance Monitoring & Improvement Policy</strong>
+        <div style="font-size:12px;margin-top:7px;color:#174B87;">
+          CLICK TO VIEW DOCUMENT ↗
+        </div>
+      </div>
+
+      <div class="policy-card"
+        data-policy="policies/Faculty-Attendance-Policy.pdf"
+        data-policy-title="Attendance Policy for Faculty Members"
+        role="button" tabindex="0"
+        style="background:white;color:#17365D;padding:17px;margin:13px 0;border-radius:9px;cursor:pointer;">
+
+        <strong>03. Attendance Policy for Faculty Members across Various Departments</strong>
+        <div style="font-size:12px;margin-top:7px;color:#174B87;">
+          CLICK TO VIEW DOCUMENT ↗
+        </div>
+      </div>
+
+    </div>
+
+
+    <!-- INITIATIVES COLUMN -->
+
+    <div style="
+      background:#4C861C;
+      padding:22px;
+      border-radius:14px;
+      color:white;
+    ">
+
+      <h2 style="margin-top:0;">NEW INITIATIVES</h2>
+
+      <!-- MONTHLY PROGRESS REPORT -->
+
+      <div class="initiative-card"
+        data-action="monthly"
+        role="button" tabindex="0"
+        style="background:white;color:#315A19;padding:19px;margin:13px 0;border-radius:9px;cursor:pointer;">
+
+        <strong>01. Departmental Monthly Progress Report</strong>
+
+        <div style="font-size:13px;margin-top:8px;">
+          Centralized Reporting
+        </div>
+
+        <div style="font-size:12px;margin-top:9px;color:#4C861C;">
+          CLICK TO VIEW MONTHLY REPORTS ↗
+        </div>
+      </div>
+
+
+      <!-- DRUG OF THE WEEK -->
+
+      <div class="initiative-card"
+        data-action="drug"
+        role="button" tabindex="0"
+        style="background:white;color:#315A19;padding:19px;margin:13px 0;border-radius:9px;cursor:pointer;">
+
+        <strong>02. Drug of the Week</strong>
+
+        <div style="font-size:13px;margin-top:8px;">
+          Pharmacy Department
+        </div>
+
+        <div style="font-size:12px;margin-top:9px;color:#4C861C;">
+          CLICK TO VIEW REPORT & EVIDENCE ↗
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- BOTTOM MESSAGE -->
+
+  <div style="
+    text-align:center;
+    margin-top:24px;
+    padding:14px;
+    border-top:2px solid #dce5ef;
+  ">
+
+    <strong style="color:#174B87;letter-spacing:1.5px;">
+      INSTITUTIONAL QUALITY ENHANCEMENT
+    </strong>
+
+    <p style="margin:6px 0 0;color:#555;">
+      Strengthening academic governance, monitoring and departmental accountability.
+    </p>
+
+  </div>
+
+
+  <!-- POLICY PDF MODAL -->
+
+  <div id="policyModal" class="initiative-modal"
+    style="display:none;">
+
+    <div class="initiative-modal-box">
+
+      <div class="initiative-modal-header">
+
+        <strong id="policyTitle">Policy Document</strong>
+
+        <div style="display:flex;align-items:center;gap:15px;">
+
+          <a id="policyOpenNewTab"
+            href="#"
+            target="_blank"
+            rel="noopener">
+            OPEN IN NEW TAB ↗
+          </a>
+
+          <button type="button" data-close="policyModal"
+            class="modal-close">×</button>
+
+        </div>
+
+      </div>
+
+      <iframe id="policyFrame"
+        title="Policy PDF Viewer"
+        style="width:100%;height:calc(100% - 58px);border:0;">
+      </iframe>
+
+    </div>
+  </div>
+
+
+  <!-- MONTHLY REPORT SELECTION MODAL -->
+
+  <div id="monthlyModal" class="initiative-modal"
+    style="display:none;">
+
+    <div class="initiative-modal-box"
+      style="width:min(750px,95%);height:auto;max-height:90vh;">
+
+      <div class="initiative-modal-header">
+
+        <strong>Departmental Monthly Progress Reports</strong>
+
+        <button type="button" data-close="monthlyModal"
+          class="modal-close">×</button>
+
+      </div>
+
+      <div style="padding:25px;">
+
+        <p style="color:#555;margin-top:0;">
+          Select a month to view the departmental progress report.
+        </p>
+
+        <div style="
+          display:grid;
+          grid-template-columns:repeat(3,1fr);
+          gap:15px;
+        ">
+
+          <button class="month-report-button"
+            data-month="August">
+            <span>📄</span>
+            <strong>August</strong>
+            <small>VIEW REPORT ↗</small>
+          </button>
+
+          <button class="month-report-button"
+            data-month="September">
+            <span>📄</span>
+            <strong>September</strong>
+            <small>VIEW REPORT ↗</small>
+          </button>
+
+          <button class="month-report-button"
+            data-month="October">
+            <span>📄</span>
+            <strong>October</strong>
+            <small>VIEW REPORT ↗</small>
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- MONTHLY PDF VIEWER -->
+
+  <div id="monthlyViewerModal" class="initiative-modal"
+    style="display:none;">
+
+    <div class="initiative-modal-box">
+
+      <div class="initiative-modal-header">
+
+        <strong id="monthlyViewerTitle">Monthly Report</strong>
+
+        <div style="display:flex;align-items:center;gap:15px;">
+
+          <a id="monthlyOpenNewTab"
+            href="#"
+            target="_blank"
+            rel="noopener">
+            OPEN IN NEW TAB ↗
+          </a>
+
+          <button type="button" data-close="monthlyViewerModal"
+            class="modal-close">×</button>
+
+        </div>
+
+      </div>
+
+      <iframe id="monthlyFrame"
+        title="Monthly Progress Report"
+        style="width:100%;height:calc(100% - 58px);border:0;">
+      </iframe>
+
+    </div>
+  </div>
+
+
+  <!-- DRUG OF THE WEEK MODAL -->
+
+  <div id="drugModal" class="initiative-modal"
+    style="display:none;">
+
+    <div class="initiative-modal-box"
+      style="width:min(1050px,96%);">
+
+      <div class="initiative-modal-header">
+
+        <strong>DRUG OF THE WEEK – PHARMACY DEPARTMENT</strong>
+
+        <button type="button" data-close="drugModal"
+          class="modal-close">×</button>
+
+      </div>
+
+      <!-- TABS -->
+
+      <div class="drug-tabs">
+
+        <button type="button"
+          class="drug-tab active"
+          data-drug-tab="report">
+          REPORT
+        </button>
+
+        <button type="button"
+          class="drug-tab"
+          data-drug-tab="evidence">
+          EVIDENCE
+        </button>
+
+      </div>
+
+
+      <!-- REPORT TAB -->
+
+      <div id="drugReportPanel" class="drug-panel"
+        style="display:block;">
+
+        <div style="padding:25px;text-align:center;">
+
+          <h3>Drug of the Week Report</h3>
+
+          <p style="color:#666;">
+            Open the departmental report document.
+          </p>
+
+          <a href="initiatives/drug-of-the-week/Report.pdf"
+            target="_blank"
+            rel="noopener"
+            class="drug-document-link">
+            <span>📄</span>
+            OPEN REPORT ↗
+          </a>
+
+          <p style="font-size:12px;color:#888;margin-top:15px;">
+            If your report is a Word document, replace Report.pdf
+            with the actual .docx filename in this link.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- EVIDENCE TAB -->
+
+      <div id="drugEvidencePanel" class="drug-panel"
+        style="display:none;">
+
+        <div style="padding:20px;">
+
+          <h3 style="margin-top:0;">Evidence Gallery</h3>
+
+          <div class="evidence-gallery">
+
+            <!-- PHOTO 1 -->
+
+            <div class="evidence-item">
+
+              <img
+                src="initiatives/drug-of-the-week/Evidence/photo1.jpg"
+                alt="Drug of the Week Evidence 1"
+                loading="lazy">
+
+              <p>Evidence Photograph 1</p>
+
+            </div>
+
+
+            <!-- PHOTO 2 -->
+
+            <div class="evidence-item">
+
+              <img
+                src="initiatives/drug-of-the-week/Evidence/photo2.jpg"
+                alt="Drug of the Week Evidence 2"
+                loading="lazy">
+
+              <p>Evidence Photograph 2</p>
+
+            </div>
+
+
+            <!-- VIDEO 1 -->
+
+            <div class="evidence-item">
+
+              <video controls preload="metadata">
+                <source
+                  src="initiatives/drug-of-the-week/Evidence/video1.mp4"
+                  type="video/mp4">
+                Your browser does not support video.
+              </video>
+
+              <p>Evidence Video 1</p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- MODAL STYLES -->
+
+  <style>
+
+    .initiative-modal {
+      position:fixed;
+      inset:0;
+      z-index:99999;
+      background:rgba(0,0,0,0.78);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:15px;
+    }
+
+    .initiative-modal-box {
+      width:min(1100px,96%);
+      height:90vh;
+      max-height:95vh;
+      background:#fff;
+      border-radius:12px;
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      box-shadow:0 15px 50px rgba(0,0,0,0.35);
+    }
+
+    .initiative-modal-header {
+      min-height:58px;
+      padding:12px 18px;
+      background:#061A3A;
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+
+    .initiative-modal-header a {
+      color:#fff;
+      font-size:12px;
+      text-decoration:none;
+      white-space:nowrap;
+    }
+
+    .modal-close {
+      border:0;
+      background:#e74c3c;
+      color:#fff;
+      width:34px;
+      height:34px;
+      border-radius:6px;
+      font-size:25px;
+      cursor:pointer;
+      line-height:1;
+    }
+
+    .month-report-button {
+      border:1px solid #d9e2ed;
+      background:#f5f8fc;
+      color:#17365D;
+      padding:20px 8px;
+      border-radius:10px;
+      cursor:pointer;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:9px;
+      transition:0.2s;
+    }
+
+    .month-report-button:hover {
+      background:#e6effb;
+      border-color:#174B87;
+      transform:translateY(-3px);
+    }
+
+    .month-report-button span {
+      font-size:30px;
+    }
+
+    .month-report-button small {
+      font-size:10px;
+      color:#174B87;
+    }
+
+    .drug-tabs {
+      display:flex;
+      background:#edf2f7;
+      border-bottom:1px solid #ddd;
+    }
+
+    .drug-tab {
+      flex:1;
+      padding:15px;
+      border:0;
+      background:transparent;
+      color:#345;
+      font-weight:bold;
+      cursor:pointer;
+      border-bottom:3px solid transparent;
+    }
+
+    .drug-tab.active {
+      background:white;
+      color:#174B87;
+      border-bottom-color:#174B87;
+    }
+
+    .drug-panel {
+      flex:1;
+      overflow-y:auto;
+      background:white;
+    }
+
+    .drug-document-link {
+      display:inline-block;
+      padding:15px 25px;
+      border-radius:8px;
+      background:#174B87;
+      color:white;
+      text-decoration:none;
+      font-weight:bold;
+    }
+
+    .evidence-gallery {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:18px;
+    }
+
+    .evidence-item {
+      border:1px solid #ddd;
+      border-radius:10px;
+      overflow:hidden;
+      background:#f8fafc;
+    }
+
+    .evidence-item img,
+    .evidence-item video {
+      width:100%;
+      height:200px;
+      object-fit:contain;
+      background:#111;
+      display:block;
+    }
+
+    .evidence-item p {
+      text-align:center;
+      padding:8px;
+      margin:0;
+      font-size:13px;
+      color:#345;
+    }
+
+    .policy-card:hover,
+    .initiative-card:hover {
+      transform:translateY(-3px);
+      box-shadow:0 5px 15px rgba(0,0,0,0.16);
+    }
+
+    @media(max-width:700px) {
+      .month-report-button {
+        padding:12px 5px;
+      }
+
+      .initiative-modal-header {
+        font-size:13px;
+      }
+    }
+
+  </style>
+
+</section>

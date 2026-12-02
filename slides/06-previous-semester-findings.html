@@ -1,0 +1,524 @@
+
+<section class="slide" data-title="Audit Observations & Key Findings">
+
+  <style>
+    .audit6-heading {
+      text-align: center;
+      color: #061A3A;
+      font-size: clamp(25px, 3vw, 38px);
+      font-weight: 800;
+      margin: 0 0 7px;
+    }
+
+    .audit6-subheading {
+      text-align: center;
+      color: #64748b;
+      font-size: 12px;
+      letter-spacing: 2px;
+      font-weight: 700;
+      margin: 0 0 25px;
+    }
+
+    .audit6-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+
+    .audit6-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 13px;
+      overflow: hidden;
+      box-shadow: 0 5px 16px rgba(15, 35, 65, 0.07);
+      min-height: 190px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .audit6-card-header {
+      color: white;
+      padding: 13px 18px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: .5px;
+    }
+
+    .audit6-card-body {
+      padding: 17px 19px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 13px;
+    }
+
+    .audit6-card-body p {
+      color: #475569;
+      font-size: 14px;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .audit6-card-footer {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #64748b;
+      border-top: 1px solid #edf1f5;
+      padding-top: 10px;
+    }
+
+    .pre-semester-card {
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease;
+      outline-offset: 3px;
+    }
+
+    .pre-semester-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(23, 75, 135, .16);
+    }
+
+    .pre-semester-card:focus-visible {
+      outline: 3px solid #174B87;
+    }
+
+    .audit6-click-hint {
+      color: #174B87;
+      font-size: 12px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .audit6-bottom {
+      text-align: center;
+      margin: 23px auto 0;
+      padding: 13px 15px;
+      max-width: 850px;
+      background: #f1f5f9;
+      border-radius: 10px;
+    }
+
+    .audit6-bottom strong {
+      color: #061A3A;
+      display: block;
+      font-size: 14px;
+      letter-spacing: 1px;
+      margin-bottom: 5px;
+    }
+
+    .audit6-bottom span {
+      color: #475569;
+      font-size: 13px;
+    }
+
+    /* MODALS */
+
+    .audit6-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: rgba(3, 12, 28, .76);
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      box-sizing: border-box;
+    }
+
+    .audit6-modal-content {
+      width: min(650px, 96vw);
+      max-height: 88vh;
+      background: #ffffff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .3);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .audit6-modal-header {
+      background: #061A3A;
+      color: #ffffff;
+      padding: 15px 19px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .audit6-modal-header h2 {
+      font-size: 17px;
+      margin: 0;
+      color: #ffffff;
+    }
+
+    .audit6-close {
+      border: 0;
+      background: rgba(255,255,255,.15);
+      color: #ffffff;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .audit6-report-list {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+    }
+
+    .audit6-report-button {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      width: 100%;
+      padding: 14px;
+      text-align: left;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 9px;
+      cursor: pointer;
+      color: #163d70;
+      font-size: 14px;
+      font-weight: 700;
+      transition: .2s ease;
+    }
+
+    .audit6-report-button:hover {
+      background: #eaf2fb;
+      border-color: #174B87;
+      transform: translateX(3px);
+    }
+
+    .audit6-pdf-icon {
+      color: #d32f2f;
+      font-size: 23px;
+      flex-shrink: 0;
+    }
+
+    .audit6-report-arrow {
+      margin-left: auto;
+      color: #64748b;
+      font-size: 18px;
+    }
+
+    .audit6-pdf-modal {
+      width: min(1100px, 96vw);
+      height: 88vh;
+      background: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .audit6-pdf-toolbar {
+      background: #061A3A;
+      color: #ffffff;
+      padding: 10px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .audit6-pdf-toolbar h2 {
+      color: #ffffff;
+      font-size: 15px;
+      margin: 0;
+    }
+
+    .audit6-pdf-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .audit6-open-tab {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12px;
+      padding: 7px 10px;
+      border: 1px solid rgba(255,255,255,.4);
+      border-radius: 6px;
+    }
+
+    .audit6-pdf-frame {
+      width: 100%;
+      flex: 1;
+      border: 0;
+      background: #e2e8f0;
+    }
+
+    @media (max-width: 700px) {
+      .audit6-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .audit6-card {
+        min-height: 165px;
+      }
+
+      .audit6-pdf-modal {
+        height: 90vh;
+      }
+
+      .audit6-pdf-toolbar h2 {
+        font-size: 12px;
+      }
+    }
+  </style>
+
+  <h1 class="audit6-heading">
+    AUDIT OBSERVATIONS & KEY FINDINGS
+  </h1>
+
+  <p class="audit6-subheading">
+    REVIEW OF DEPARTMENTAL ACADEMIC PROCESSES
+  </p>
+
+  <div class="audit6-grid">
+
+    <!-- CARD 1: PRE-SEMESTER READINESS -->
+    <div
+      class="audit6-card pre-semester-card"
+      tabindex="0"
+      role="button"
+      aria-label="Open Pre-Semester Readiness audit reports"
+    >
+      <div class="audit6-card-header" style="background:#174B87;">
+        01. PRE-SEMESTER READINESS
+      </div>
+
+      <div class="audit6-card-body">
+        <p>
+          Review of academic preparedness, faculty planning,
+          departmental arrangements and laboratory readiness
+          before commencement of the semester.
+        </p>
+
+        <div>
+          <div class="audit6-card-footer">
+            DEPARTMENT-WISE READINESS REVIEW
+          </div>
+          <div class="audit6-click-hint">
+            View Departmental Audit Reports →
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- CARD 2: DURING SEMESTER -->
+    <div class="audit6-card">
+      <div class="audit6-card-header" style="background:#4C861C;">
+        02. DURING-SEMESTER
+      </div>
+
+      <div class="audit6-card-body">
+        <p>
+          Monitoring of academic progress, syllabus coverage,
+          departmental attendance, teaching-learning activities
+          and examination performance.
+        </p>
+
+        <div class="audit6-card-footer">
+          ACADEMIC PROCESS MONITORING
+        </div>
+      </div>
+    </div>
+
+
+    <!-- CARD 3: END SEMESTER -->
+    <div class="audit6-card">
+      <div class="audit6-card-header" style="background:#D65A16;">
+        03. END-SEMESTER AUDIT
+      </div>
+
+      <div class="audit6-card-body">
+        <p>
+          Review of course file completion, academic records,
+          assessment documentation and other semester-related
+          departmental documents.
+        </p>
+
+        <div class="audit6-card-footer">
+          DOCUMENTATION & COMPLIANCE REVIEW
+        </div>
+      </div>
+    </div>
+
+
+    <!-- CARD 4: CORRECTIVE ACTIONS -->
+    <div class="audit6-card">
+      <div class="audit6-card-header" style="background:#59349A;">
+        04. CORRECTIVE ACTIONS
+      </div>
+
+      <div class="audit6-card-body">
+        <p>
+          Identification of common departmental gaps,
+          recommendations, responsibility allocation and
+          follow-up of compliance measures.
+        </p>
+
+        <div class="audit6-card-footer">
+          ACTION TAKEN & FOLLOW-UP
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+
+  <div class="audit6-bottom">
+    <strong>CONTINUOUS QUALITY IMPROVEMENT</strong>
+    <span>
+      Identify gaps → Recommend actions → Monitor compliance → Improve performance
+    </span>
+  </div>
+
+
+  <!-- PRE-SEMESTER REPORT LIST MODAL -->
+  <div
+    class="audit6-modal initiative-modal"
+    id="preSemesterReportsModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="preSemesterReportsTitle"
+  >
+    <div class="audit6-modal-content">
+
+      <div class="audit6-modal-header">
+        <h2 id="preSemesterReportsTitle">
+          Pre-Semester Readiness – Audit Reports
+        </h2>
+
+        <button
+          type="button"
+          class="audit6-close"
+          data-close="preSemesterReportsModal"
+          aria-label="Close"
+        >×</button>
+      </div>
+
+      <div class="audit6-report-list">
+
+        <button
+          type="button"
+          class="audit6-report-button"
+          data-audit-pdf="audit-observations/Applied Sciences Observations.pdf"
+          data-audit-title="Applied Sciences Observations"
+        >
+          <span class="audit6-pdf-icon">▤</span>
+          <span>Applied Sciences Observations</span>
+          <span class="audit6-report-arrow">›</span>
+        </button>
+
+        <button
+          type="button"
+          class="audit6-report-button"
+          data-audit-pdf="audit-observations/Allied Health Sciences Observations.pdf"
+          data-audit-title="Allied Health Sciences Observations"
+        >
+          <span class="audit6-pdf-icon">▤</span>
+          <span>Allied Health Sciences Observations</span>
+          <span class="audit6-report-arrow">›</span>
+        </button>
+
+        <button
+          type="button"
+          class="audit6-report-button"
+          data-audit-pdf="audit-observations/Computer Sciences and Engineering observations.pdf"
+          data-audit-title="Computer Sciences and Engineering Observations"
+        >
+          <span class="audit6-pdf-icon">▤</span>
+          <span>Computer Sciences and Engineering Observations</span>
+          <span class="audit6-report-arrow">›</span>
+        </button>
+
+        <button
+          type="button"
+          class="audit6-report-button"
+          data-audit-pdf="audit-observations/CE & ME Observations.pdf"
+          data-audit-title="CE & ME Observations"
+        >
+          <span class="audit6-pdf-icon">▤</span>
+          <span>CE & ME Observations</span>
+          <span class="audit6-report-arrow">›</span>
+        </button>
+
+        <button
+          type="button"
+          class="audit6-report-button"
+          data-audit-pdf="audit-observations/Pharmacy observations.pdf"
+          data-audit-title="Pharmacy Observations"
+        >
+          <span class="audit6-pdf-icon">▤</span>
+          <span>Pharmacy Observations</span>
+          <span class="audit6-report-arrow">›</span>
+        </button>
+
+      </div>
+    </div>
+  </div>
+
+
+  <!-- PDF VIEWER MODAL -->
+  <div
+    class="audit6-modal initiative-modal"
+    id="preSemesterPdfModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="preSemesterPdfTitle"
+  >
+    <div class="audit6-pdf-modal">
+
+      <div class="audit6-pdf-toolbar">
+
+        <h2 id="preSemesterPdfTitle">
+          Audit Observation Report
+        </h2>
+
+        <div class="audit6-pdf-actions">
+
+          <a
+            id="preSemesterOpenNewTab"
+            class="audit6-open-tab"
+            href="#"
+            target="_blank"
+            rel="noopener"
+          >
+            Open in New Tab ↗
+          </a>
+
+          <button
+            type="button"
+            class="audit6-close"
+            data-close="preSemesterPdfModal"
+            aria-label="Close PDF viewer"
+          >×</button>
+
+        </div>
+      </div>
+
+      <iframe
+        id="preSemesterPdfFrame"
+        class="audit6-pdf-frame"
+        title="Pre-Semester Audit Observation PDF"
+        src="about:blank"
+      ></iframe>
+
+    </div>
+  </div>
+
+</section>
